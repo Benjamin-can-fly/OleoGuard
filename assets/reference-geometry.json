@@ -1,0 +1,81 @@
+{
+  "source": "OleoGuard, 09 Dec 2026. Three.js geometry study. Coordinates in model units only.",
+  "sha256": "b9b1ab2d40cbfe0f7c45d1229783d9c1ed9356aaeb857d15a61e57f52ab74a01",
+  "roots": [
+    [
+      -3,
+      0.06,
+      -1.15
+    ],
+    [
+      -3,
+      0.06,
+      1.15
+    ]
+  ],
+  "tips": [
+    [
+      -5.6,
+      0.06,
+      -3.2
+    ],
+    [
+      -5.6,
+      0.06,
+      3.2
+    ]
+  ],
+  "opening": 76.50884070503437,
+  "ratio": 2.7826086956521743,
+  "collectorAxis": [
+    [
+      -2.5,
+      -0.08,
+      0
+    ],
+    [
+      0.5,
+      1.55,
+      0
+    ]
+  ],
+  "slope": 28.516707889749906,
+  "nPads": 13,
+  "coordinateSystem": {
+    "horizontalPlane": "x,z",
+    "verticalAxis": "y",
+    "distanceUnits": "unscaled model coordinates",
+    "angles": "degrees",
+    "spanRatio": "tip spacing / root spacing, measured center to center",
+    "opening": "included angle between the guide centerlines in plan",
+    "slope": "inclination of the collector axis to horizontal"
+  },
+  "sourceReferences": {
+    "title": "石墨烯吸油船 3D 写实效果",
+    "sha256": "b9b1ab2d40cbfe0f7c45d1229783d9c1ed9356aaeb857d15a61e57f52ab74a01",
+    "matchingModel": "hull.js",
+    "matchingModelSha256": "d97479b4124df396035e3bd1db1a7ad51c76116398f08dc58da28302be149e80",
+    "excerpts": [
+      {
+        "line": 268,
+        "matchingModelLine": 234,
+        "code": "for (const zs of [-1, 1]) {"
+      },
+      {
+        "line": 269,
+        "matchingModelLine": 235,
+        "code": "const a = new THREE.Vector3(-3.0, 0.06, 1.15 * zs), b = new THREE.Vector3(-5.6, 0.06, 3.2 * zs);"
+      },
+      {
+        "line": 238,
+        "matchingModelLine": 204,
+        "code": "const B0 = new THREE.Vector3(-2.5, -0.08, 0), B1 = new THREE.Vector3(0.5, 1.55, 0);"
+      },
+      {
+        "line": 246,
+        "matchingModelLine": 212,
+        "code": "const pads = [], PADS = 13, SP = BL / PADS;"
+      }
+    ]
+  }
+}

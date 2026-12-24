@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>OleoGuard · 海面浮油回收机器人</title>
+<meta name="description" content="探索 OleoGuard 海面浮油回收机器人的双臂导流方案、石墨烯基海绵研究与海上协作构想。">
+<link rel="icon" href="assets/mark.svg">
+<script>
+if(!location.hash || location.hash==='#opening'){
+  document.documentElement.classList.add('cinematic');
+  document.querySelector('meta[name="theme-color"]').content='#010305';
+}
+</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="cover.css">
+<script defer src="cover.js"></script>
+<script defer src="assets/field.js"></script>
+<script defer src="craft.js"></script>
+<script defer src="fleet.js"></script>
+<link rel="stylesheet" href="mission.css">
+<link rel="stylesheet" href="recovery.css">
+<link rel="stylesheet" href="studio.css">
+<script defer src="music.js"></script>
+<script defer src="recovery.js"></script>
+<link rel="stylesheet" href="finale.css">
+<script defer src="assets/flight-path.js"></script>
+<script defer src="formation.js"></script>
+<link rel="stylesheet" href="motion09.css">
+<script defer src="assets/chart09.js"></script>
+<script defer src="geometry09.js"></script>
+<script defer src="dispatch09.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="sheet" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8.1 3.2l13 7.5q2 1.3 0 2.6l-13 7.5Q6 22 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.1" ry="9.6"/><path d="M3 9.5h18m-18 5h18"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="pauseMark" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.8"/></symbol>
+<symbol id="spin" viewBox="0 0 24 24"><path d="M4.6 8.5A8.2 8.2 0 1 1 4 15M4.5 3v6h6"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M9 17c-4-.8-7.5-2.2-7.5-5S6.2 7 12 7s10.5 2.2 10.5 5c0 2.6-3 4.4-8 4.9m2.6-3.2L14 17l3.1 2.3"/></symbol>
+<symbol id="top" viewBox="0 0 24 24"><path d="M12 4v10m-4-4 4 4 4-4M4 12v7h16v-7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="openbook" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17zM9 5v14m6-14v14M4 12h16"/></symbol>
+<symbol id="waves" viewBox="0 0 24 24"><path d="M2 7q4-3 10 0t10 0M2 12q4-3 10 0t10 0M2 17q4-3 10 0t10 0"/></symbol>
+</svg>
+<section id="cover" aria-label="太平洋 · 开场" data-label="Pacific · Opening" aria-hidden="true">
+  <div class="screen">
+    <video id="introFilm" muted playsinline webkit-playsinline preload="none" disablepictureinpicture
+      data-file="assets/pacific.mp4" poster="assets/poster.jpg" aria-hidden="true"></video>
+  </div>
+  <div class="signature"><img src="assets/mark.svg" alt=""><span>OleoGuard</span></div>
+  <div class="command">
+    <a id="enter" href="#overview" aria-label="Enter，跳过开场进入网站" data-label="Enter site, skip film">
+      <span lang="en">Enter</span>
+      <svg viewBox="0 0 32 22" aria-hidden="true"><path d="M2 11H29M21 3l8 8-8 8"/></svg>
+    </a>
+    <div class="transport">
+      <button id="toggleFilm" aria-label="暂停开场" type="button">
+        <svg viewBox="0 0 24 24" class="pause-mark"><path d="M8.5 5v14M15.5 5v14" stroke-width="2.8"/></svg>
+        <svg viewBox="0 0 24 24" class="play-mark"><use href="#play"/></svg>
+      </button>
+      <div class="time-line" aria-hidden="true"><b></b></div>
+      <button id="audio" type="button" aria-label="开启声音" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="off" d="m16.5 9.5 5 5m0-5-5 5"/>
+          <path class="on" d="M15.5 8.7a4.6 4.6 0 0 1 0 6.6M18.4 5.7a8.8 8.8 0 0 1 0 12.6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <span class="simulated" data-en="Simulated spill">事故情景模拟</span>
+</section>
+<audio id="score" loop preload="none" src="assets/current.mp3"></audio>
+<div id="page">
+<a class="access" href="#overview" data-en="Skip to content">跳至内容</a>
+<header><div class="bar">
+<a class="brand" href="#overview"><img src="assets/mark.svg" alt="">OleoGuard</a>
+<nav id="nav" aria-label="网站导航" data-label="Navigation">
+<a href="#overview" aria-current="location" data-en="Overview">概览</a>
+<a href="#principle" data-en="How it works">工作原理</a>
+<a href="#process" data-en="Oil extraction">收油特写</a>
+<a href="#tests" data-en="Oil recovery">回收量</a>
+<a href="#link" data-en="Dispatch">协作调度</a>
+<a href="#fleet" data-en="Formation">编队全景</a>
+<a href="#team" aria-haspopup="dialog" data-en="Team">团队</a>
+</nav>
+<div class="tools">
+<button id="music" type="button" aria-pressed="false" aria-label="背景音乐"><span aria-hidden="true" class="eq"><i></i><i></i><i></i><i></i><i></i></span><span class="music-state">音乐</span></button>
+<button id="lang" lang="en"><svg><use href="#globe"/></svg><span>EN</span></button>
+<button id="expand" aria-label="全屏查看" data-label="Full screen"><svg><use href="#full"/></svg></button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单" data-label="Menu"><i></i><i></i></button>
+</div></div></header>
+<main>
+<div class="lab">
+<section id="overview" aria-labelledby="name">
+<div class="intro">
+<p class="eyebrow" data-en="Marine robotics">海面浮油回收机器人</p>
+<h1 tabindex="-1" id="name">OleoGuard</h1>
+<p class="statement" data-en="A sponge belt lifts oil from the water. Robots share the location of each slick and work in sections.">海绵履带从水面提起浮油。
+多机共享油膜位置，分段回收。</p>
+<div class="intro-actions">
+ <a href="#fleet" class="cta jumpFleet"><svg><use href="#play"/></svg><span data-en="Watch the fleet">看多机协作</span></a>
+<button class="film-open watch openAgain"><svg><use href="#spin"/></svg><span data-en="Replay opening">重播开场</span></button>
+</div></div>
+</section>
+<div class="studio">
+<div id="rig">
+<img alt="" src="assets/angle-0.webp" id="still" fetchpriority="high">
+<canvas tabindex="0" role="img" aria-label="双臂导流与吸油带研究模型，拖动或用方向键旋转，双指捏合或加减键缩放，Home 键复位" data-label="Study model. Drag or use arrow keys to rotate. Home resets the camera."></canvas><output id="scaleMeter" hidden>100%</output><svg class="leaders" aria-hidden="true"></svg><div class="annotations"><div class="pinLabel"></div><div class="spots"></div></div>
+</div>
+<div id="views">
+<div class="study"><span class="drag"><svg><use href="#orbit"/></svg><span data-en="Drag to orbit · Pinch to zoom">拖动旋转 · 双指缩放</span></span></div>
+<div class="controls">
+<div class="zoomButtons" hidden><button type="button" data-view="reduce" aria-label="缩小模型" data-label="Zoom out"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/></svg></button><button type="button" data-view="enlarge" aria-label="放大模型" data-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></button></div>
+<button hidden data-view="top" aria-pressed="false"><svg><use href="#top"/></svg><span data-en="Top view">俯视</span></button>
+<button hidden data-view="bottom" aria-pressed="false"><svg style="rotate:180deg"><use href="#top"/></svg><span data-en="Bottom">底部</span></button>
+<button hidden data-view="exploded" aria-pressed="false"><span data-en="Explode">拆解</span></button><button data-view="reset"><svg><use href="#spin"/></svg><span data-en="Reset">复位</span></button><button hidden id="partsToggle" aria-pressed="true" type="button"><span>隐藏标注</span></button></div></div>
+</div>
+
+<section id="principle" aria-labelledby="partName">
+<div class="narrative">
+<div class="caption">
+<p class="eyebrow"><span data-en="Oil recovery">浮油回收</span><span id="chapter"></span></p>
+<div id="partText" aria-live="polite"><h2 id="partName"></h2><p id="partInfo" class="lead"></p></div>
+<div class="sequence" role="group" aria-label="回收步骤" data-label="Recovery stages"><button data-step="1" data-en="Guide">导流</button><i></i><button data-step="2" data-en="Lift">吸油</button><i></i><button data-step="3" data-en="Store">挤压暂存</button><button id="cycle" aria-pressed="true" aria-label="暂停自动讲解" type="button"><svg><use href="#pauseMark"/></svg></button></div>
+<button class="text-link" data-dialog="plan"><span data-en="See plan drawing">查看导流臂图纸</span><svg><use href="#forward"/></svg></button>
+<a class="text-link processLink" href="#process" hidden><svg><use href="#play"/></svg><span data-en="Watch the rollers up close">看压辊如何取油</span></a>
+
+</div>
+</div>
+</section>
+</div>
+<section id="process" aria-labelledby="macroTitle">
+ <div class="detailFrame"><video id="macroFilm" playsinline muted preload="metadata" disablepictureinpicture src="assets/process.mp4" poster="assets/process.jpg" aria-label="海绵接触油膜，过辊挤压并回弹的三维演示" data-label="Sponge pickup, squeezing and release in a 3D animation"></video></div>
+ <div class="detailCopy">
+  <p class="eyebrow"><span data-en="Extraction · 3D study">收油特写 · 原理演示</span><span id="macroPart"></span></p>
+  <h2 id="macroTitle"></h2><p id="macroText" class="lead"></p>
+  <div id="contactPhase" hidden></div>
+ </div>
+ <div class="detailBar"><div id="macroCues"><button data-clip="0" data-en="Contact">接触</button><button data-clip="1" data-en="Pores">入孔</button><button data-clip="2" data-en="Lift">提升</button><button data-clip="3" data-en="Press">挤压</button><button data-clip="4" data-en="Transfer">输送</button></div>
+ <div class="detailTime"><button id="macroToggle" type="button" aria-pressed="false"><svg class="pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="2.8"/></svg><svg class="resume" viewBox="0 0 24 24"><use href="#play"/></svg></button>
+ <input id="macroSlider" type="range" min="0" max="29000" step="10" value="0" aria-label="回看收油细节" data-label="Scrub the extraction sequence"><time>00:00</time></div></div>
+</section>
+<section id="tests" aria-labelledby="test-name"></section>
+<section id="link" aria-labelledby="linkHeading">
+ <div class="linkCopy">
+  <p class="eyebrow"><span data-en="Fleet coordination · Simulation">协作调度 · 原理演示</span></p>
+  <h2 id="linkHeading" data-en="One shared chart">共用一张海图</h2>
+  <p class="lead" id="linkLead"></p>
+  <div class="routeSelect">
+    <label for="linkMode" data-en="Mission">作业方式</label>
+    <div class="modeShell">
+     <select id="linkMode" aria-label="作业方式" data-label="Select a mission">
+      <option value="both" data-en="Edge, then lanes">先围后扫</option>
+      <option value="line" data-en="Broad front">横列推进</option>
+      <option value="rim" data-en="Two on the edge">双机沿边</option>
+      <option value="inside" data-en="Parallel lanes">内部分道</option>
+     </select>
+     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+    </div>
+  </div>
+  <div class="linkButtons">
+   <button type="button" id="linkSend" class="cta"><svg><use href="#pauseMark"/></svg><span></span></button>
+   <button type="button" id="linkLoss"></button>
+  </div>
+  <a class="text-link" id="otherCases" href="#dispatch"><span data-en="Try a five-robot response">试试五机补收</span><svg><use href="#forward"/></svg></a>
+ </div>
+ <div class="linkMap">
+  <div id="chartSurface">
+   <canvas id="linkCanvas" tabindex="0" aria-label="调度海图，拖动圈选范围，点击机器人查看分工，方向键选择机器人" data-label="Draw an oil response area. Click or use the arrow keys to inspect a robot."></canvas>
+   <div class="linkTop">
+    <span id="linkStats"></span>
+    <button type="button" id="linkReset"><svg><use href="#spin"/></svg><span data-en="Reset">复位</span></button>
+   </div>
+   <div id="unitNote" hidden><span></span><button type="button" aria-label="关闭分工" data-label="Close robot details"><svg><use href="#close"/></svg></button></div>
+   <div id="mapProgress" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="linkArrival" role="status"><b id="linkPhase"></b><span id="linkHint"></span></div>
+ </div>
+</section>
+<section id="fleet" aria-label="多机协作" data-label="Fleet coordination">
+<div id="formation">
+ <div id="horizon">
+  <video id="formationFilm" muted playsinline preload="none" disablepictureinpicture poster="assets/formation.jpg" data-file="assets/formation.mp4" aria-label="五台机器人协同回收，镜头拉远至四组二十台" data-label="Five skimmers spread across an oil slick. A wider view reveals four teams of five."></video>
+  <canvas id="radio" aria-hidden="true"></canvas>
+  <div id="formations" role="group" aria-label="选择一台机器人" data-label="Inspect a robot"></div>
+  <div id="focusTag" class="seaTag" aria-hidden="true" hidden><span></span></div>
+  <div class="seaTag cue" id="yieldTag" aria-hidden="true"><span></span></div>
+  <div class="seaTag cue" id="passTag" aria-hidden="true"><span></span></div>
+ </div>
+ <div class="roster">
+  <p class="eyebrow"><span data-en="Fleet coordination · Concept">多机协作 · 概念演示</span></p>
+  <div id="fleetText" aria-live="polite" aria-atomic="true">
+    <div class="count"><b>5</b><span data-en="robots">台</span></div>
+    <h2 id="wideTitle">在交界处让行</h2>
+    <p id="wideCopy"></p>
+  </div>
+  <button id="resumeFlight" hidden><svg><use href="#close"/></svg><span data-en="Close robot view">收起单机详情</span></button>
+  <a id="toDispatch" href="#link"><span data-en="Plan a mission">试试调度</span><svg><use href="#forward"/></svg></a>
+ </div>
+ <div class="wideDock">
+  <div class="wideRow">
+   <div class="jumpSizes" role="group" aria-label="切换编队镜头" data-label="Fleet views">
+    <button data-jump="0" aria-pressed="true" data-en="5 robots">5 台</button>
+    <button data-jump="1" aria-pressed="false" data-en="10 robots">10 台</button>
+    <button data-jump="2" aria-pressed="false" data-en="20 robots">20 台</button>
+   </div>
+   <span class="chooseHelp" data-en="Select a robot to see its role">点选机器人，查看分工</span>
+   <button class="film-open watch"><svg><use href="#spin"/></svg><span data-en="Replay opening">重播开场</span></button>
+   <button id="watchSea" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M3 5.5h18v13H3zM8 12h8"/></svg><span data-en="Film only">纯净观看</span></button>
+  </div>
+  <div class="wideTrack">
+    <button type="button" id="flyToggle" aria-label="播放协作短片"><svg><use href="#play"/></svg></button>
+    <input type="range" id="flyTime" min="0" max="19200" step="10" value="0" aria-label="协作镜头进度" data-label="Scrub through the fleet shot">
+    <time id="flyWatch">00:00 / 00:19</time>
+  </div>
+ </div>
+ <button id="restorePanel" aria-label="恢复操作界面" data-label="Show controls" hidden><svg><use href="#small"/></svg><span data-en="Show controls">恢复界面</span></button>
+ <p id="missingFilm" role="status" hidden data-en="The film could not load. The three views and dispatch simulator are still available.">协作影片暂时无法播放，仍可切换三个视角、体验调度。</p>
+</div>
+<div id="dispatchView" hidden>
+  <div class="survey"><div class="sea" hidden aria-hidden="true"></div>
+  <canvas id="operation" aria-hidden="true"></canvas>
+  <div id="shipHits"></div>
+  <div id="waterCompare" hidden>
+    <strong data-en="Before">作业前</strong><strong data-en="After this pass">本轮作业后</strong>
+    <div class="seam"><i><svg viewBox="0 0 32 16" aria-hidden="true"><path d="m11 3-5 5 5 5M21 3l5 5-5 5"/></svg></i></div>
+    <input id="waterSplit" type="range" min="0" max="1000" step="1" value="500" aria-label="拖动分界线对比作业前后" data-label="Slide to compare the original surface and the completed pass">
+  </div>
+   <button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 6H4v12h4M16 6h4v12h-4"/></svg><span>作业前</span></button>
+   <div id="legend"></div>
+  </div>
+  <div class="mission">
+    <p class="eyebrow"><span data-en="Dispatch · Simulation">五机调度 · 情景模拟</span><span id="phase">01 / 04</span></p>
+    <div id="dossier"><h2 id="role"></h2><p id="duty" class="lead"></p></div>
+    <div id="situation" role="group" aria-label="扩散阶段" data-label="Spill stage">
+     <button data-case="0" data-en="Early">扩散初期</button><button data-case="1" data-en="Middle">扩散中期</button><button data-case="2" data-en="Late">扩散末期</button>
+    </div>
+    <button type="button" id="missionNote" hidden></button>
+    <div id="unitInfo" hidden><img src="assets/craft-quarter.webp" alt=""><div><strong></strong><p></p></div><button id="releaseShip" aria-label="关闭详情" data-label="Close details">×</button></div>
+  </div>
+  <div class="transport-fleet">
+    <div class="missionChapters"><button data-cue="0" data-en="Detect">探测</button><button data-cue="1" data-en="Merge">合并</button><button data-cue="2" data-en="Reassign">改派</button><button data-cue="3" data-en="Collect">回收</button></div>
+    <div class="missionClock"><button id="fleetToggle" type="button" aria-pressed="true"><svg class="pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" stroke-width="2.8"/></svg><svg class="resume" viewBox="0 0 24 24"><use href="#play"/></svg></button>
+    <input id="scrub" type="range" min="0" max="17800" step="10" value="0" aria-label="拖动回看协作过程" data-label="Review fleet simulation"><time>00:00</time></div>
+  </div>
+  <p class="fleetHelp" data-en="Select a robot for its assignment">点选机器人查看分工</p>
+
+  <a href="#link" id="toFormation"><svg><use href="#arrow"/></svg><span data-en="Dispatch">返回协作调度</span></a>
+</div>
+</section></main>
+<dialog id="about" aria-labelledby="team-name">
+ <div class="dialogbar"><h3 data-en="Our team">团队</h3><button class="close" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div class="ourStory"><div>
+ <h2 id="team-name" data-en="It started with a sponge.">从一块海绵开始。</h2>
+ <div class="story"><p data-en="We are a student team. When our coach introduced us to graphene-based sponges, we had a question. How could a sponge stay in contact with a slick as waves pass beneath it?">我们是一支学生团队。指导老师向我们介绍石墨烯基海绵时，我们有了一个问题。海浪一直在动，怎样让海绵始终贴着油膜？</p>
+<p data-en="We’re developing OleoGuard for offshore crews and spill responders. This belt and roller design is a study. Tank trials will investigate the effects of waves and belt speed on oil recovery.">我们为海上平台和清污队设计了 OleoGuard。这套分块海绵带和双辊取油机构仍是研究方案。我们还需要在水槽里测量浪况和带速对回收量的影响。</p>
+<button class="text-link" data-dialog="credits"><span data-en="Sources and credits">资料与署名</span><svg><use href="#forward"/></svg></button></div>
+ </div><img loading="lazy" src="assets/angle-6.webp" alt="OleoGuard M1 结构分解" data-alt="M1 exploded assembly"></div>
+ <div class="aboutBack"><a href="#overview" class="back"><span data-en="Overview">回到概览</span><svg><use href="#arrow"/></svg></a><button class="film-open watch"><svg><use href="#play"/></svg><span data-en="Replay opening">重播开场</span></button></div>
+</dialog>
+<button id="advance" type="button" hidden><span class="goVerb">下一节</span><strong></strong><svg viewBox="0 0 24 24"><use href="#down"/></svg></button>
+<dialog class="paper" id="plan" aria-labelledby="plan-name">
+<div class="dialogbar"><h3 id="plan-name" data-en="Guide arms · Plan view">导流机构 · 俯视图</h3><button class="close" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
+<a id="sourceDrawing" href="assets/intake-plan-zh.svg" target="_blank" rel="noopener"><img loading="lazy" src="assets/intake-plan-zh.svg" alt="双导流臂尺寸比与吸油带布置" data-alt="Plan drawing with the spacing ratio and belt layout"></a>
+<p data-en="In this study the arm axes form a 76.51° angle. Tip spacing is 2.78 times root spacing. These ratios describe the drawing only. A tank trial will help us choose an angle.">早期模型中，两条导流臂中心线的夹角是 76.51°，臂尖间距是根部间距的 2.78 倍。数值描述图中比例，合适的开角还要通过水槽对照实验确定。</p>
+<a class="text-link" id="drawingLink" target="_blank" rel="noopener" href="assets/intake-plan-zh.svg"><span data-en="Open full drawing">查看原图</span><svg><use href="#forward"/></svg></a></dialog>
+<dialog class="paper" id="credits" aria-labelledby="source-name">
+<div class="dialogbar"><h3 id="source-name" data-en="Sources and credits">资料与署名</h3><button class="close" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
+<h4 data-en="Design and illustration">方案与示意</h4>
+<p data-en="The model and the fleet use the team’s M1 geometry. The drawing records an earlier study. Ten simulated robots share a task on the chart. A separate film follows up to twenty robots and tracks the opening between each pair of guide arms. The scenarios and example measurements do not report field performance.">交互展台和编队镜头采用团队的 M1 模型，图纸保留了早期方案。海图演示十台机器如何分配任务、交接和归队。编队短片跟随二十台机器，逐一记录两臂开口扫过的水面。五机练习可以点选残油，观察补收分工。所有场景与称量示例均未用于实船性能验证。</p>
+<a href="assets/reference-geometry.json" target="_blank" rel="noopener" data-en="Study model geometry ↗">早期模型几何数据 ↗</a>
+<h4 data-en="Reading">参考资料</h4>
+<a href="https://www.itopf.org/knowledge-resources/documents-guides/response-techniques/containment-recovery/" target="_blank" rel="noopener">ITOPF · Containment &amp; Recovery ↗</a>
+<a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/pat.4343" target="_blank" rel="noopener">Zhang et al. · Polymers for Advanced Technologies ↗</a>
+<h4 data-en="Opening film and fleet view">开场影片与协作镜头</h4>
+<p data-en="Simulated scene with an original score using CC0 samples from Versilian Studios. Earth and cloud textures have been reprojected, relit and animated.">影片和协作画面为虚构情景。原创配乐采用 Versilian Studios 的 CC0 乐器采样。地球与云层贴图经过重新投影、着色和动画合成。</p>
+<a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/" target="_blank" rel="noopener">Blue Marble · Reto Stöckli, NASA Earth Observatory / GSFC ↗</a>
+<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Earth Clouds · Solar System Scope ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>
+<a href="assets/film-credits.txt" target="_blank" rel="noopener" data-en="Film notes and full attribution (Chinese) ↗">影片制作与完整署名 ↗</a>
+<h4 data-en="Software and typography">软件与字体</h4><a href="assets/three-LICENSE.txt" target="_blank" rel="noopener">Three.js · MIT ↗</a><a href="assets/OFL.txt" target="_blank" rel="noopener">Manrope · OFL ↗</a>
+</dialog>
+</div>
+</body></html>

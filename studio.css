@@ -1,0 +1,123 @@
+/* The same type, reading line and controls carry through all six chapters. */
+#page{--ink:#101c23;--muted:#485961;--key:#145c73;--accent:var(--key)}
+#page .eyebrow,#page #tests .rc-note{line-height:1.55;gap:.9em;color:#435d68;letter-spacing:.045em}
+#page #fleet .sea,#page #chapter,#page #phase,#page #macroPart,#page .fleetHelp{display:none}
+#page .intro{--section:"01"}#principle{--section:"02"}#process{--section:"03"}#fleet{--section:"04"}#tests{--section:"05"}#team{--section:"06"}
+#page .eyebrow:before,#page #tests .rc-note:before{content:var(--section);letter-spacing:.035em;display:block;color:#245f77;padding-right:3.45em;font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(#98adb6,#98adb6) right center/2.55em 1px no-repeat}
+#page .intro .eyebrow{margin-bottom:1.25em}
+#page #team .planetFrame{background:white;aspect-ratio:1.5}
+#page #team .earth{object-fit:contain;scale:1!important}
+#page #team footer .brand{display:none}
+#page #rig .spots button.on:after,#page #rig .spots button:hover:after{background:#17677e;box-shadow:0 0 0 1px #12506863,0 1px 5px #00203142}
+#page #fleet #shipHits button{background:transparent;border:0}
+#page #fleet #shipHits button:hover,#page #fleet #shipHits button:focus-visible{outline:1px solid #ffffffb0;border-radius:50%}
+#page #fleet #shipHits button[hidden]{display:none}
+#page #fleet .survey{aspect-ratio:3/2;height:auto;background:#225269 url(assets/mid.jpg) center/cover}
+#page .intro-actions,.sequence,#situation,#macroCues,.missionChapters{align-items:center}
+#page .eyebrow,#page .rc-note,#page #situation button,#page .sequence button,#page .missionChapters button,#page #macroCues button{white-space:nowrap}
+#page #situation button,#page .sequence button,#page .missionChapters button,#page #macroCues button{
+ position:relative;display:inline-flex;align-items:center;padding:.66em 0;font-size:clamp(13px,1.035vw,22px);font-weight:560;
+ line-height:1.4;color:#596b75;text-decoration:none;border:0;transition:color .22s}
+#page :is(#situation,.sequence,.missionChapters,#macroCues) button:is([aria-pressed=true],:hover){color:#0c1b24}
+#page :is(#situation,.sequence,.missionChapters,#macroCues) button:after{content:"";position:absolute;bottom:.21em;
+ left:0;right:0;height:2px;background:#185975;transform:scaleX(0);transform-origin:0 50%;transition:transform .36s var(--ease)}
+#page :is(#situation,.sequence,.missionChapters,#macroCues) button[aria-pressed=true]:after{transform:scaleX(1)}
+#page .sequence i{display:none}
+#page .sequence,#page #situation{gap:clamp(15px,2.1vw,44px);margin-top:1.6em}
+#page #fleet #unitInfo{position:relative;top:auto;margin-top:1.4em;gap:.8em;min-height:52px}
+#page #unitInfo img{width:21%;max-height:9vh;mix-blend-mode:multiply}
+#page #unitInfo button{flex-shrink:0}
+#page #team footer{bottom:4.7%;height:42px}
+#page #fleet .survey #compare{flex-shrink:0}
+@media(min-width:761px){
+ #page{--visual:min(55.4vw,98.7svh);--reading:min(29.7vw,66vh);--baseline:28%;--dock:4.8%;--kicker:clamp(12px,min(1vw,1.95vh),20px);--title:clamp(28px,min(3.26vw,6.13vh),84px);--copy:clamp(14px,min(1.16vw,2.26vh),25px)}
+ #page header .bar{color:var(--ink);background:none}
+ #page .intro,#page #principle .caption,#page #process .detailCopy,#page #fleet .mission,#page #team .people,#page #tests .rc-display{
+   position:absolute;top:var(--baseline);transform:none;left:var(--edge);width:var(--reading);margin:0;color:var(--ink)}
+ #page .intro,#page #principle .caption{left:0}
+ #page #principle .caption{translate:none}
+ #page .intro{width:32vw}
+ #page .intro .statement{width:16em;max-width:100%;font-size:clamp(16px,min(1.38vw,2.8vh),29px);line-height:1.64;margin:1.25em 0 1.75em;color:var(--muted)}
+ #page #name{font-size:min(5.78vw,11vh)}
+ #page .eyebrow,#page #tests .rc-note{font-size:var(--kicker)}
+ #page #principle #partName,#page #fleet #role,#page #macroTitle,#page #tests #test-name,#page #team h2{font-size:var(--title);letter-spacing:-.042em;font-weight:680;line-height:1.22;margin:.49em 0 .54em -.035em;text-wrap:balance}
+ #page #principle #partInfo,#page #fleet #duty,#page #macroText,#page #tests .rc-intro,#page #team .story p{line-height:1.85;max-width:none;font-size:var(--copy);color:var(--muted);text-wrap:pretty;letter-spacing:.008em}
+ #page #tests .rc-display{width:36vw}
+ #page #tests .rc-intro{white-space:normal;max-width:26em}
+ #page #tests .rc-metrics{width:100%;margin-top:4.6vh}
+ #page #tests .rc-art{left:69%;top:47.5%}
+ #page #tests .rc-under{width:100%;margin-top:2.1em;justify-content:flex-start;gap:2.25em}
+ #page #fleet #dossier{min-height:0;padding:0}
+ #page #fleet #duty{min-height:5.55em}
+ #page #fleet .survey,#page #process .detailFrame,#page #team .planetFrame{top:47.4%;aspect-ratio:3/2;height:auto}
+ #page #process .detailFrame video{object-fit:cover}
+ #page #fleet .survey #legend,#page #fleet .survey #compare{font-size:clamp(12px,.92vw,19px);top:calc(100% + .4em)}
+ #page #fleet .survey #legend{color:#50636d}
+ #page #fleet .survey #compare svg{height:1.15em;width:1.15em}
+ #page #fleet .transport-fleet,#page #process .detailBar,#page #tests .rc-transport{position:absolute;left:var(--edge);bottom:var(--dock);width:var(--reading);height:auto;gap:0;margin:0;padding:0}
+ #page #tests .rc-transport{left:0;top:calc(var(--stage)*.672 - 42px);bottom:auto;display:flex;align-items:center}
+ #page #tests .rc-scrub{flex:1;width:auto}
+ #page .missionChapters,#page #macroCues{justify-content:space-between;gap:0;padding:0 0 .7vh}
+ #page #fleet .missionClock,#page .detailTime,#page #tests .rc-transport{gap:1.2vw}
+ #page #fleetToggle,#page #macroToggle,#page #tests .rc-play{width:2.32em;height:2.32em;display:grid;place-items:center;background:var(--ink);color:white;flex-shrink:0;border-radius:50%;margin:0;font-size:clamp(14px,1.08vw,22px)}
+ #page #fleetToggle:hover,#page #macroToggle:hover,#page #tests .rc-play:hover{background:var(--key)}
+ #page #fleetToggle svg,#page #macroToggle svg,#page #tests .rc-play svg{width:1.16em;height:1.16em}
+ #page #scrub,#page #macroSlider,#page #tests .rc-scrub{min-width:0}
+ #page .detailTime time,#page .missionClock time,#page #tests .rc-clock{font-size:clamp(12px,.95vw,19px);color:#43545e;font-weight:580;min-width:3em;letter-spacing:0;text-align:right}
+ #page #advance{bottom:4%;font-weight:520;box-shadow:none}
+ #page #advance:hover{background:var(--key)}
+ #page:lang(en){--title:clamp(26px,min(3.05vw,5.7vh),78px)}
+ #page:lang(en) #fleet #duty{min-height:7.4em}
+}
+@media(min-width:761px) and (max-width:1120px){
+ #page{--reading:31vw;--visual:min(54vw,98.7svh);--copy:clamp(13px,1.36vw,15px);--title:3.4vw}
+ #page #situation button,#page .sequence button,#page .missionChapters button,#page #macroCues button{font-size:12px}
+ #page #situation,#page .sequence{gap:1.6vw}
+ #page #tests .rc-display{width:40vw}
+ #page #tests .rc-figure dt{font-size:12px}
+ #page #fleet .survey #legend{font-size:11px}
+}
+@media(min-width:761px) and (max-height:700px),(min-width:761px) and (min-aspect-ratio:2/1){
+ #page{--baseline:24%;--reading:30.4vw}
+ #page #tests .rc-transport{top:calc(var(--stage)*.712 - 42px)}
+ #page #fleet #duty,#page #macroText,#page #principle #partInfo,#page #team .story p{line-height:1.68}
+ #page #fleet #duty,#page:lang(en) #fleet #duty{min-height:0}
+ #page #situation,#page .sequence{margin-top:.9em}
+ #page #fleet #unitInfo{margin-top:.45em}
+}
+@media(max-width:760px){
+ #page #fleet .survey{width:min(88vw,53svh);left:50%;transform:translateX(-50%);top:10.5%}
+ #page #fleet .mission{top:47.6%}
+ #page .intro .eyebrow{margin-bottom:.45em}
+ #page #situation,#page #principle .sequence{margin-top:.32em}
+ #page #fleet #unitInfo{margin-top:.4em}
+ #page #fleet .survey #legend{display:none}
+}
+
+#page #fleet #operation{pointer-events:auto;cursor:crosshair}
+#page #fleet.before #operation{cursor:default}
+#page #fleet.manual .missionChapters{display:none}
+#page #fleet #missionNote{position:relative;background:none;color:var(--key);font-size:clamp(13px,1vw,21px);padding:0;min-height:30px}
+#page #fleet #missionNote:before{content:"↶";height:auto;width:auto;font-size:1.25em;background:none}
+#page #fleet.manual #situation{display:none}
+#page #fleet #unitInfo img{mix-blend-mode:multiply}
+#page #team .planetFrame .earth{transform:scale(1.29)}
+#page #fleet .survey #legend{white-space:nowrap}
+#page #fleet .survey #compare{background:none}
+@media(max-width:1080px) and (min-width:761px){#page #fleet .survey #legend{font-size:10px}}
+@media(max-width:760px){#page #fleet .survey #compare{background:#101c23c9}#page #fleet.manual #missionNote{margin:.3em 0}}
+
+#page #fleet #shipHits button:hover{outline:none}
+#page #fleet #shipHits button:focus-visible{outline:1px solid white}
+#page #fleet .survey #legend{font-weight:500;letter-spacing:.02em}
+@media(min-width:761px){
+ #page #fleet .survey #legend,#page #fleet .survey #compare{font-size:clamp(12px,.95vw,20px)}
+ #page:lang(en) #fleet #legend{letter-spacing:0;font-size:clamp(10px,.92vw,18px)}
+ #page #fleet #unitInfo p{line-height:1.6}
+ #page #fleet #unitInfo{gap:.85em}
+}
+@media(max-height:750px) and (min-width:761px){
+ #page #fleet .mission:has(#unitInfo:not([hidden])) #situation{display:none}
+ #page #fleet .mission:has(#unitInfo:not([hidden])) #duty{min-height:0}
+}
+

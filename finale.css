@@ -1,0 +1,311 @@
+/* M1 · the instrument bench and the fleet film share a baseline and two type scales. */
+#page{--key:#145973;--ink:#101b22;--accent:var(--key)}
+#page #fleet{--section:"05"}#page #tests{--section:"04"}
+#page .intro-actions{gap:clamp(20px,2.04vw,45px)}
+#page .intro-actions a{font-size:clamp(14px,1.05vw,20px)}
+.learnFlow,.openAgain,#toDispatch,#toFormation,#resumeFlight,#restorePanel{display:inline-flex;align-items:center;gap:.65em;line-height:1.38;font-weight:650}
+.learnFlow{padding:.85em 0}
+.learnFlow svg,#toDispatch svg,#toFormation svg{width:1.17em;height:1.17em;transition:transform .34s var(--ease)}
+.learnFlow:hover svg{transform:translateY(3px)}
+#toDispatch:hover svg{transform:translate(2px,-2px)}
+#page .jumpFleet{gap:.74em;padding:0 1.42em}
+#page .jumpFleet svg{width:1.06em;height:1.06em}
+#page .jumpFleet:hover svg{transform:translateX(2px)}
+#page .learnFlow:hover,#page .watch:hover,#page .text-link:hover,#page #views .controls button[aria-pressed=true]:not(#partsToggle){color:var(--key)}
+#page .openAgain{margin-top:1.22em;color:#53656e;font-size:clamp(12px,.96vw,18px);min-height:2.8em}
+#page .openAgain svg{height:1.22em;width:1.22em}
+#page .intro .statement{max-width:100%;text-wrap:pretty}
+#page:lang(zh-CN) .intro .statement{white-space:pre-line}
+#page:lang(en) .intro .statement{width:19.8em;text-wrap:balance}
+#page .intro .openAgain{gap:.55em}
+@media (max-width:760px){
+ #page .intro .statement{font-size:clamp(14px,4vw,17px)}
+ #page .intro .intro-actions{gap:1.34em}
+ #page .intro .jumpFleet{padding:0 1.2em}
+}
+#page .cta:hover,#page #advance:hover{background:#154861}
+#page #process .detailFrame{aspect-ratio:16/9;height:auto;background:#e4e9eb}
+#page #process .detailFrame video{object-fit:contain}
+#page #process .detailBar,#page #fleet .transport-fleet{font-variant-numeric:tabular-nums}
+#page #tests .rc-back:hover{color:var(--key)}
+#page #rig .spots button{transition:opacity .16s}
+#page #rig .spots button:after{width:11px;height:11px;border:1.8px solid white;background:#243a45}
+#page #rig .spots button.on:after,#page #rig .spots button:hover:after{background:#11657e;box-shadow:0 0 0 1px #145b7588,0 1px 5px #01203240}
+#page #rig .spots button.on:after{width:13px;height:13px}
+#page #rig .pinLabel{letter-spacing:.006em}
+#about{width:min(88vw,1220px);max-height:88svh;padding:0 clamp(22px,3.7vw,66px);border-radius:18px;background:white;color:var(--ink)}
+#about .dialogbar{border-bottom:1px solid #e2e7e9}
+#about h3{margin:0;font-size:clamp(15px,1.15vw,22px)}
+#about .close{width:36px;height:36px;border-radius:50%;justify-content:center;background:#eff2f4}
+.ourStory{display:grid;grid-template-columns:46% 54%;align-items:center;padding:3.6vh 0 3.2vh}
+#about h2{font-size:clamp(26px,2.65vw,46px);margin:0 0 .78em}
+#page #about .story p{font-size:clamp(14px,1.075vw,19px);line-height:1.76;margin:0 0 .9em;text-wrap:pretty;max-width:31em}
+#about img{width:100%;object-fit:contain;max-height:50vh}
+.aboutBack{display:flex;align-items:center;gap:2.2em;padding:1.2em 0;border-top:1px solid #e2e7e9}
+#page #about .back svg{transform:none;rotate:0deg}
+#page .ourStory .text-link{color:#145973}
+#dispatchView,#formation{position:absolute;inset:0}
+#toFormation{position:absolute;right:var(--edge);bottom:var(--dock,4%);padding:.95em 1.55em;background:var(--ink);color:white;border-radius:4em;font-size:clamp(13px,1vw,20px);transition:background-color .2s}
+#toFormation svg{rotate:180deg}
+#toFormation:hover{background:#154861}
+#toFormation:hover svg{transform:translateX(3px)}
+/* The oil field has a quiet left third. Keep the typography on the moving sea. */
+#formation{isolation:isolate;color:#fff;background:#071824;--read:clamp(14px,min(1.14vw,2.16vh),26px);--ctrl:clamp(13px,min(1.02vw,1.98vh),20px);--shade:0 1px 5px #04101994,0 1px 24px #03131f69;overflow:hidden}
+#horizon{position:absolute;width:max(100%,177.77778svh);right:0;top:50%;transform:translateY(-50%);aspect-ratio:16/9;overflow:hidden}
+#formationFilm,#formations{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+#formationFilm{cursor:pointer}
+#formations{pointer-events:none}
+#formations button{position:absolute;left:0;top:0;width:var(--pick,64px);height:var(--pick,64px);margin:calc(var(--pick,64px)*-.5) 0 0 calc(var(--pick,64px)*-.5);pointer-events:auto;cursor:pointer;border-radius:35%;will-change:transform}
+#formations button:focus-visible{outline:1px solid #fff;outline-offset:1px}
+#page.onOcean header,#page.onOcean header .bar{color:#fff;background:transparent;text-shadow:var(--shade,0 1px 5px #06121e96)}
+#page.onOcean header .brand img{filter:brightness(0) invert(1) drop-shadow(0 1px 3px #09213040)}
+#page.onOcean header nav a{opacity:.87}
+#page.onOcean header nav a[aria-current],#page.onOcean header nav a:hover{opacity:1}
+#page.onOcean header .tools{filter:drop-shadow(0 1px 2px #061824a0)}
+#page.onOcean header .tools button{text-shadow:0 1px 5px #041422ba}
+#page.onOcean header #expand:before{border-color:#ffffff5e}
+#page.onOcean header .brand,#page.onOcean header nav a{text-shadow:0 1px 5px #04142296,0 1px 14px #04142265}
+#page.onOcean header a:focus-visible,#page.onOcean button:focus-visible,#formation a:focus-visible{outline-color:white}
+#page #fleet .roster{position:absolute;left:var(--edge);width:22vw;top:46.7%;transform:translateY(-50%);text-shadow:var(--shade);font-size:var(--read);pointer-events:none}
+#page #fleet .roster :is(a,button){pointer-events:auto}
+#page #fleet .roster .eyebrow{color:white;font-size:var(--ctrl);margin:0;letter-spacing:.044em;font-weight:550}
+#page #fleet .roster .eyebrow:before{color:white;background-image:linear-gradient(#ffffffa3,#ffffffa3)}
+#fleetText .count{display:flex;align-items:baseline;gap:.66em;line-height:1.1;margin:1.03em 0 1.03em}
+#fleetText .count b{font-size:clamp(76px,min(9.15vw,16.1svh),252px);font-weight:540;letter-spacing:-.075em;line-height:1.04;margin-left:-.036em;text-shadow:0 2px 28px #06172554}
+#fleetText .count span{font-size:clamp(17px,1.58vw,32px);font-weight:550;letter-spacing:-.028em}
+#page #fleet #wideTitle{font-weight:620;font-size:clamp(23px,min(2.38vw,4.4vh),58px);line-height:1.22;letter-spacing:-.033em;text-wrap:balance;margin:0 0 .53em -.027em}
+#wideCopy{line-height:1.8;letter-spacing:.014em;text-wrap:pretty;font-weight:450;color:#f5f9fc;min-height:5.4em;max-width:19.5em}
+#page:lang(en) #fleet #wideCopy{letter-spacing:0;line-height:1.55;min-height:6.2em;max-width:22em}
+#toDispatch,#resumeFlight{margin-top:1.7em;padding:0 1.5em;min-height:3.34em;border:1px solid #ffffffe0;border-radius:5em;color:white;transition:background-color .22s,color .22s;font-size:var(--ctrl);text-shadow:var(--shade)}
+#toDispatch:hover,#resumeFlight:hover{background:white;color:#0c222e;text-shadow:none}
+#resumeFlight svg{height:1.15em;width:1.15em}
+.seaTag{position:absolute;top:0;left:0;height:0;width:0;pointer-events:none;will-change:transform;color:white;z-index:2;filter:drop-shadow(0 1px 4px #041622ae)}
+.seaTag span{position:absolute;bottom:0;left:0;transform:translateX(-50%);white-space:pre;display:flex;flex-direction:column;align-items:center;gap:.54em;font-weight:650;font-size:var(--ctrl);text-shadow:0 1px 6px #03141ca1}
+.seaTag span:after{content:"";height:clamp(13px,2.5svh,44px);width:1px;background:#ffffffdf;box-shadow:0 1px 4px #01131d55}
+.seaTag.cue{opacity:0}
+#focusTag span{font-weight:760}
+#page #fleet .wideDock{position:absolute;bottom:4.05%;left:var(--edge);right:var(--edge);font-size:var(--ctrl);text-shadow:var(--shade)}
+.wideRow,.jumpSizes,.wideRow button,.wideTrack,#flyToggle,#watchSea{display:flex;align-items:center}
+.wideRow{gap:2.1em;margin-bottom:1.28vh}
+.jumpSizes{gap:min(2.36vw,3em)}
+#page #fleet .wideRow button,#restorePanel{color:#fff;min-height:2.9em;gap:.52em;font:inherit;font-weight:570;white-space:nowrap;text-shadow:var(--shade);transition:opacity .26s;opacity:.88}
+#page #fleet .wideRow button:is(:hover,[aria-pressed=true]){opacity:1}
+#page #fleet .wideRow .jumpSizes button{opacity:.72;position:relative;letter-spacing:.015em;font-weight:570;font-size:1.06em}
+#page #fleet .wideRow .jumpSizes button:is([aria-pressed=true],:hover){color:#fff;opacity:1}
+.jumpSizes button:after{content:"";position:absolute;left:0;bottom:.14em;right:0;height:1.5px;background:#fff;transform:scaleX(0);transition:transform .38s var(--ease);transform-origin:0 50%}
+.jumpSizes button[aria-pressed=true]:after{transform:scaleX(1)}
+.wideRow .chooseHelp{font-size:.96em;letter-spacing:.018em;opacity:.83;line-height:1.35;border-left:1px solid #ffffff75;padding-left:2.1em}
+.wideRow .watch{margin-left:auto}
+.wideDock svg,#restorePanel svg{width:1.35em;height:1.35em}
+.wideTrack{gap:1.15em}
+#flyToggle{width:1.85em;height:2.36em;justify-content:flex-start;flex:none}
+#flyToggle svg{height:1.56em;width:1.56em;margin-left:-.16em;filter:drop-shadow(0 1px 2px #04121fa3)}
+#flyTime{margin:0;padding:0;background:transparent;accent-color:white;appearance:none;cursor:pointer;flex:1;height:32px;min-width:50px;border-radius:0}
+#flyTime::-webkit-slider-runnable-track{height:2px;border-radius:3px;background:linear-gradient(to right,#fff var(--elapsed,0%),#ffffff5e var(--elapsed,0%));box-shadow:0 1px 4px #08213047}
+#flyTime::-webkit-slider-thumb{margin-top:-4px;appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .19s;box-shadow:0 1px 6px #0318266b}
+#flyTime:hover::-webkit-slider-thumb{transform:scale(1.27)}
+#flyTime::-moz-range-track{height:2px;background:#ffffff60}
+#flyTime::-moz-range-progress{height:2px;background:#fff}
+#flyTime::-moz-range-thumb{width:10px;height:10px;background:white;border:none;border-radius:50%}
+#flyWatch{font-size:.9em;font-weight:560;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#restorePanel{position:absolute;bottom:5%;right:var(--edge);font-size:var(--ctrl);opacity:.36}
+#restorePanel:hover,#restorePanel:focus-visible{opacity:1}
+#page .roster,#page header,.wideDock{transition:opacity .38s var(--ease),color .25s}
+#page.onOcean.uncluttered header,#page .onlyMovie :is(.roster,.wideDock,.seaTag,#formations){opacity:0!important;pointer-events:none;visibility:hidden}
+#page .onlyMovie #formations button{pointer-events:none}
+.stillFlight .wideTrack,.stillFlight #watchSea{display:none}
+#missingFilm{position:absolute;left:var(--edge);bottom:2.8%;font-size:12px;color:white}
+#page #fleet .stillFlight .wideDock{bottom:6%}
+#page #fleet .stillFlight #formationFilm{cursor:default}
+@media(min-width:761px) and (max-aspect-ratio:17/10){
+ #page #fleet .roster{width:19.65vw}
+ #page #fleet .roster #wideCopy{line-height:1.67}
+ #page #fleet .roster #wideTitle{font-size:2.34vw}
+ #horizon{right:-1.9vw}
+}
+@media(min-width:761px) and (max-aspect-ratio:8/5){
+ #horizon{width:111.13%;right:-2.4%}
+ #page #fleet .roster{width:18.9vw}
+ #page #fleet .roster #wideCopy{font-size:min(1.37vw,18px);line-height:1.68}
+ #page:lang(en) #fleet .roster #wideCopy{line-height:1.48}
+}
+@media(min-width:761px) and (max-aspect-ratio:3/2){
+ #horizon{width:100%;right:0}
+ #page #fleet .roster{width:23.6vw;top:49%}
+ #page #fleet .roster #wideCopy{font-size:max(13px,1.38vw)}
+ #page #fleet .roster #wideTitle{font-size:max(21px,2.25vw)}
+ #page #fleet .wideDock{bottom:3%}
+}
+@media(min-width:761px) and (min-aspect-ratio:19/10){
+ #horizon{width:100%;right:0;top:48.7%}
+ #page #fleet .roster{width:20vw}
+ #page #fleet .wideDock{bottom:2.5%}
+}
+@media(min-width:761px) and (min-aspect-ratio:11/5){
+ #horizon{width:100%;right:0;top:49%}
+ #page #fleet .roster{width:18vw}
+ #page #fleet .wideDock{bottom:1.2%}
+ #page #fleet .wideRow{margin-bottom:.42vh}
+ #page #fleet .wideRow #watchSea{margin-left:.45em}
+ #page #fleet .wideRow .watch{margin-left:1.2em}
+ #page #fleet .wideRow .chooseHelp{display:none}
+ #page #fleet .wideRow{gap:1.5em}
+}
+@media(min-aspect-ratio:12/5) and (min-width:761px){
+ #horizon{width:180svh;right:0;top:50%}
+ #page #fleet .roster{width:clamp(17vw,45vh,25vw)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #formation{--ctrl:12px;--read:13px}
+ #page #fleet .roster #wideCopy{font-size:13px;line-height:1.6}
+ #page #fleet .roster #wideTitle{font-size:23px}
+ .wideRow{gap:1.46em}.wideRow .chooseHelp{padding-left:1.46em}
+}
+@media(max-width:900px){
+ #page.onOcean header nav.show{background:#071824f7;color:white}
+ #page.onOcean header #menu i{background-color:white}
+}
+@media(min-width:761px) and (max-height:680px){
+ #page #fleet .roster{top:46%}
+ #fleetText .count{margin:.5em 0 .8em}
+ #page #fleet #wideTitle{font-size:clamp(21px,2.12vw,32px)}
+ #page #fleet #wideCopy{min-height:0;line-height:1.55}
+ #toDispatch,#resumeFlight{margin-top:1em;min-height:3em}
+ #page #fleet .wideDock{bottom:2.8%}
+}
+@media(max-width:760px){
+ #page .intro-actions{gap:1.8em}#page .intro-actions a{font-size:14px}
+ #page .openAgain{margin-top:.28em}
+ #page #process .detailFrame{width:min(90vw,52svh);top:12%;left:50%;transform:translateX(-50%)}
+ #formation{--ctrl:12px;--read:14px}
+ #horizon{width:100%;right:0;top:10%;transform:none}
+ #formations button{border-radius:50%}
+ #page #fleet .roster{width:auto;left:var(--edge);right:var(--edge);top:min(72vw,47%);transform:none}
+ #page #fleet .roster .eyebrow{display:none}
+ #fleetText .count{margin:0 0 .7em;line-height:1}
+ #fleetText .count b{font-size:clamp(40px,8vh,72px)}
+ #fleetText .count span{font-size:16px}
+ #page #fleet #wideTitle{font-size:23px;margin:.42em 0 .36em}
+ #page #fleet #wideCopy,#page:lang(en) #fleet #wideCopy{min-height:0;font-size:13px;line-height:1.52;max-width:none}
+ #toDispatch,#resumeFlight{margin-top:1.16em}
+ .wideRow .chooseHelp,#page #fleet .wideRow #watchSea{display:none}
+ .jumpSizes{gap:1.6em}.wideRow{gap:1em;margin:0}
+ #page #fleet .wideDock{bottom:2%}
+ #toFormation{bottom:2%;font-size:12px}
+ #page #fleet .transport-fleet{bottom:10%}
+ #about{width:92vw}
+ .ourStory{display:block;padding:2.5vh 0 0}
+ #about img{height:28svh}
+ #about .dialogbar{padding:14px 0}
+}
+@media(max-width:760px) and (min-aspect-ratio:3/5){
+ #horizon{width:100%;top:9%}
+ #page #fleet .roster{top:calc(9% + 56.25vw + 1.5em)}
+ #fleetText .count{display:inline-flex;float:left;margin:.2em 1.5em 0 0}
+ #fleetText .count b{font-size:44px}
+ #page #fleet .roster #wideTitle{font-size:20px}
+ #page #fleet .roster #wideCopy{min-height:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-old(root){animation:passAway .41s ease-in both}
+ ::view-transition-new(root){animation:passIn .58s cubic-bezier(.13,.66,.27,.99) both}
+ @keyframes passAway{to{opacity:0;transform:scale(.993)}}
+ @keyframes passIn{from{opacity:0;transform:scale(1.018)}to{opacity:1;transform:scale(1)}}
+}
+
+/* Direct comparison in the original camera, fixed at one wave phase. */
+#waterCompare{--split:50%;position:absolute;inset:0;overflow:hidden;z-index:1;touch-action:none;color:white;cursor:ew-resize;user-select:none}
+#waterCompare strong{position:absolute;top:4%;left:3.8%;font-weight:630;font-size:clamp(12px,1vw,22px);text-shadow:0 1px 5px #0a2639,0 1px 12px #03192e88;transition:opacity .22s}
+#waterCompare strong+strong{left:auto;right:3.8%}
+#waterCompare.mostlyBefore strong+strong,#waterCompare.mostlyDone strong:first-child{opacity:0}
+#waterCompare .seam{position:absolute;top:0;bottom:0;left:var(--split);width:1.5px;transform:translateX(-50%);background:#fff;box-shadow:0 0 4px #122c4770}
+#waterCompare .seam i{position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:3.2em;height:2em;border-radius:2em;background:#fff;color:#0b1e2b;font-size:clamp(12px,1vw,22px);box-shadow:0 1px 14px #0a182549}
+#waterCompare .seam i svg{width:2.15em}
+#page #waterSplit{position:absolute;inset:0;opacity:0;width:100%;max-width:none;cursor:ew-resize;height:100%;margin:0;touch-action:none;appearance:none;background:transparent}
+#waterSplit::-webkit-slider-thumb{appearance:none;width:1px;height:1px}
+#waterSplit::-moz-range-thumb{width:1px;height:1px}
+#waterCompare:has(#waterSplit:focus-visible){outline:2px solid white;outline-offset:-4px}
+#page #fleet.before #shipHits{visibility:hidden}
+
+#page #fleet #wideCopy{white-space:pre-line;text-wrap:pretty}
+#page #fleet #wideTitle{line-height:1.26}
+#page #fleet:lang(en) #wideTitle{letter-spacing:-.036em}
+#page:lang(en) #fleet .roster .eyebrow{letter-spacing:.008em}
+@media(min-width:761px) and (min-aspect-ratio:3/2) and (max-aspect-ratio:17/10){
+ #page:lang(en) #fleet .roster{width:18.8vw}
+ #page #fleet .roster #wideCopy{font-size:clamp(13px,1.15vw,21px)}
+ #page #fleet .roster .eyebrow{font-size:clamp(11px,.936vw,19px)}
+}
+@media(min-width:761px) and (max-width:1010px){
+ #page:lang(en) #fleet .roster .eyebrow{font-size:11px}
+ #page #fleet .roster .eyebrow:before{padding-right:2.62em;background-size:1.74em 1px}
+}
+@media(min-width:761px) and (max-aspect-ratio:3/2){
+ #page #fleet .wideDock{bottom:1.72%}
+ #page #fleet .wideRow{margin:0}
+}
+@media(min-width:761px) and (max-aspect-ratio:5/4){
+ #page #fleet .wideDock{bottom:calc((100% - 56.25vw)*.25 - 36px)}
+}
+@media(max-width:760px) and (max-aspect-ratio:3/5){
+ #page #fleet .roster{top:calc(10% + 56.25vw + 4vh)}
+ #page #fleet .roster .eyebrow{display:flex}
+ #page #fleet #wideCopy{font-size:15px;line-height:1.66}
+ #page #fleet .count{margin:1.25em 0}
+ #page #fleet .wideDock{bottom:4%}
+}
+@media(max-width:760px) and (max-height:720px){
+ #page #fleet .roster .eyebrow{display:none}
+ #page #fleet .count{margin:.21em 0 .3em}
+ #page #fleet #wideCopy{font-size:13px}
+ #page #fleet .wideDock{bottom:1%}
+}
+
+/* Navigation stays in place as the camera changes distance. */
+@media(min-width:901px){
+ #nav .navLine{height:1.5px;width:0;position:absolute;left:0;top:calc(50% + 21px);background:currentColor;pointer-events:none;opacity:0}
+ #nav .navLine[data-shown]{opacity:1;transition:transform .46s var(--ease),width .46s var(--ease),opacity .4s}
+ #nav:has(.navLine[data-shown]) a:after{display:none}
+}
+@media(min-width:761px){
+ #page .studio #views{width:max-content;left:35%;right:auto;translate:-50% 0;transition:left .62s var(--ease)}
+ #page[data-chapter=overview] .studio #views{left:49.4%}
+ #page .studio #views .study{display:none}
+ #page[data-chapter=overview] .studio:not(.no3d) #views .study{display:flex}
+ #page .studio #views .controls button{min-height:42px}
+ #page .studio #views .drag svg{display:inline-block}
+ #page .studio #views .study .drag{font-weight:480;font-size:clamp(12px,.91vw,18px);color:#66767f}
+ #page .studio #views .study{margin-right:.2em}
+}
+@media(min-width:761px) and (max-width:1110px){
+ #page .studio #views{left:27.3%}
+ #page:lang(en) .studio #views{left:23.3%}
+ #page .studio #views .study .drag svg{display:none}
+ #page:lang(en) #views .controls button{font-size:11px}
+ #page #advance{font-size:12px}
+}
+@media(min-width:761px) and (max-width:932px){
+ #page[data-chapter=overview] .studio:not(.no3d) #views .study{display:none}
+ #page:lang(en) .studio #views{left:18%}
+ #page #advance .goVerb{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-travel] #page header{view-transition-name:oleo-nav}
+ html[data-travel]::view-transition-group(oleo-nav){z-index:2;animation-duration:.32s}
+ html[data-travel="openSea"]::view-transition-old(root){animation:recede .55s cubic-bezier(.32,0,.32,1) both}
+ html[data-travel="openSea"]::view-transition-new(root){animation:seaRise .76s cubic-bezier(.19,.72,.24,1) both}
+ html[data-travel="return"]::view-transition-new(root){animation:surface .62s cubic-bezier(.16,.7,.23,1) both}
+ html[data-travel="measure"]::view-transition-new(root){animation:surface .52s cubic-bezier(.15,.68,.21,1) both}
+ html[data-travel="macro"]::view-transition-new(root){transform-origin:70% 47%;animation:macroFocus .64s cubic-bezier(.18,.7,.24,1) both}
+ @keyframes recede{to{opacity:0;transform:scale(.946);filter:blur(2px)}}
+ @keyframes seaRise{from{opacity:0;transform:scale(1.066)}to{opacity:1;transform:scale(1)}}
+ @keyframes surface{from{opacity:0;transform:translateY(1.5%) scale(.994)}to{opacity:1;transform:none}}
+ @keyframes macroFocus{from{opacity:0;transform:scale(1.08);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+}
+
+#restorePanel{transition:opacity .32s}
+#formation.onlyMovie.stillWatching #formationFilm{cursor:none}
+#formation.onlyMovie.stillWatching #restorePanel:not(:focus-visible):not(:hover){opacity:0}
+#formation.onlyMovie #restorePanel:focus:not(:focus-visible){outline:0}
+#formation.onlyMovie #restorePanel:hover{opacity:1}
+
