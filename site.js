@@ -362,16 +362,26 @@ function underline(){
  navLine.dataset.shown='yes'
 }
 new ResizeObserver(underline).observe($('#nav'));document.fonts.ready.then(underline);
+// Keep scrolling chapter-based. The corner control follows the visible sub-step.
+function nextPart(){
+ const attr=index>=1&&index<=3?'data-step':index===4?'data-clip':index===6&&!fleet.inSimulation?'data-jump':null;
+ if(!attr)return null;
+ const list=all('['+attr+']'),i=list.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ return i<0?null:list[i+1]
+}
+const partObserver=new MutationObserver(()=>{if(index===4||index===6)controls()});
+all('[data-clip],[data-jump]').forEach(b=>partObserver.observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
 function controls(){
  if(index<0||window.opening.active){advance.hidden=true;return}
  const onAux=index===6&&fleet.inSimulation;
  const k=onAux?6:order[(ordinal(index)+1)%order.length],last=k===0;
- const label=shortTitles[ids[k]]?.[+en]??nav[ordinal(k)].textContent,verb=last?'':tr('下一节','Next');
+ const part=nextPart();
+ const label=part?.textContent??shortTitles[ids[k]]?.[+en]??nav[ordinal(k)].textContent,verb=last?'':tr('下一节','Next');
  advance.hidden=false;
  advance.querySelector('.goVerb').textContent=verb;
  advance.classList.toggle('last',last);
  advance.setAttribute('aria-label',(verb?verb+' ':'')+label);
- advance.dataset.destination=ids[k];
+ advance.dataset.destination=part?(part.dataset.step?ids[+part.dataset.step]:ids[index]):ids[k];
  const name=advance.querySelector('strong');
  if(name.textContent!==label){
   name.textContent=label;
@@ -509,13 +519,20 @@ function follow(i,{push=false,instant=false,aux=false,restart=false}={}){
 function navigate(i,aux=false){follow(i,{push:true,aux,restart:true})}
 function next(dir,wrap=false){
  if(window.opening.active){if(dir>0)window.opening.skip();return}
+ if(index===0&&dir<0){$('.film-open').click();return}
  if(index===6&&fleet.inSimulation)return navigate(dir===1?6:7);
  const n=ordinal(index)+dir;
  if(n===order.length&&wrap)return navigate(0);
  if(n<0||n>=order.length)return;
  navigate(order[n])
 }
-advance.onclick=()=>next(1,true);
+advance.onclick=()=>{
+ const part=nextPart();
+ if(!part)return next(1,true);
+ part.click();
+ if(part.dataset.step)stopCamera();
+ controls()
+};
 // One gesture includes deceleration and brief direction changes. Check the
 // input timestamp as well as a quiet event queue. A GPU-bound scene can miss
 // several frames without a finger ever leaving the touchpad.
@@ -625,7 +642,7 @@ function loadPart(src){
 async function beginStudio(){
  flat();
  try{
-  await Promise.all([loadPart('assets/three.min.js'), loadPart('base.js'),loadPart('assets/m1-assembly.js'),loadPart('viewer.js')]);
+  await Promise.all([loadPart('assets/three.min.js'), loadPart('base.js'),loadPart('assets/m1-assembly.js'),loadPart('viewer.js?v=detail2')]);
   studio=setupStage(await prepareHull());
   if(!studio){if(!staticOverhead)photo(painted||0);return}
   fallback=false;

@@ -3,7 +3,7 @@ function setupStage(packed){
 const root=document.querySelector('#rig'),canvas=root.querySelector('canvas'),T=window.THREE;
 if (!T) return;
 const sc=new T.Scene(),cam=new T.OrthographicCamera(-5,5,5,-5,.1,110),V=(...a)=>new T.Vector3(...a);
-const settings={alpha:true,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:true};
+const settings={alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:true};
 const context=canvas.getContext('webgl2',settings)||canvas.getContext('webgl',settings);
 if(!context)return;
 const renderer=new T.WebGLRenderer({canvas,context,...settings});
@@ -244,19 +244,9 @@ function draw(){
  const eye=V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
  aim.copy(pivot).lerp(cutPivot,cut);
  cam.position.copy(eye).multiplyScalar(30).add(aim);cam.lookAt(aim);cam.updateMatrixWorld();
- const x=V().setFromMatrixColumn(cam.matrixWorld,0),y=V().setFromMatrixColumn(cam.matrixWorld,1);
  const span=Math.min(W,H),ppm=(.944+.021*cut)*span/(2*(radius+(cutRadius-radius)*cut));
- // Only a user-requested enlargement can hit the stop. Rotating never zooms back in.
- let left=0,right=0,bottom=0,top=0;
- for(const p of cut>.44?collected:cloud){
-  const u=x.dot(p),v=y.dot(p);
-  left=Math.min(u,left);right=Math.max(u,right);bottom=Math.min(v,bottom);top=Math.max(v,top)
- }
- const limit=Math.min(2.1,(W*.938)/((right-left+.07)*ppm),(H*.93)/((top-bottom+.07)*ppm));
- if(state[2]>1&&state[2]>limit){state[2]=Math.max(1,limit);wanted[2]=state[2]}
- if(apart>0){state[2]=Math.min(state[2],Math.max(1,1.26-apart*.26));left-=apart;right+=apart;top+=apart;bottom-=apart}
  const px=ppm*state[2]/(1+.302*apart+.067*(state[4]||0)*(1-cut)),dy=H*.5/px,dx=W*.5/px;
- const shiftX=clamp(0,right-dx*.95,left+dx*.95),shiftY=clamp(0,top-dy*.95,bottom+dy*.95);
+ const shiftX=offsetX*W/ppm,shiftY=offsetY*H/ppm;
  cam.left=shiftX-dx;cam.right=shiftX+dx;cam.top=shiftY+dy;cam.bottom=shiftY-dy;
  cam.updateProjectionMatrix();
  shadows.visible=state[1]>5&&state[1]<75&&phase<.336;
@@ -270,31 +260,46 @@ function draw(){
  if(!ready){ready=true;root.classList.add('live');window.studioReady=true}
  window.projectStudy?.(V,cam,mode,alt,W,H);
 }
+// Camera offsets are expressed in units of the unzoomed viewport.
+let targetZoom=null,zoomAt=0,anchorX=0,anchorY=0,offsetX=0,offsetY=0,startX=0,startY=0;
 function tick(now){
  id=0;
  if(time>0){
   turnAge+=clamp(now-at,0,124);at=now;
   const p=clamp(turnAge/time,0,1),t=p*p*(3-2*p);
+  offsetX=startX*(1-t);offsetY=startY*(1-t);
   state=wanted.map((v,i)=>from[i]+(v-from[i])*t);
   if(p===1){time=0;edgeFade(false)}else schedule()
+ }
+ const zooming=targetZoom!==null;
+ if(zooming){
+  const before=state[2],d=Math.min(180,Math.max(1,now-zoomAt));zoomAt=now;
+  const done=quiet.matches||Math.abs(targetZoom-before)<.002;
+  state[2]=done?targetZoom:before*Math.pow(targetZoom/before,1-Math.exp(-d/60));
+  const delta=1/before-1/state[2],limit=Math.max(0,.5-.5/state[2]);
+  offsetX=clamp(offsetX+delta*anchorX,-limit,limit);
+  offsetY=clamp(offsetY+delta*anchorY,-limit,limit);
+  if(done)targetZoom=null;else schedule();
+  indicate()
  }
  const wet=driving&&mode>0&&alt!=='bottom'&&alt!=='exploded';
  const run=wet&&!quiet.matches&&!document.hidden&&!window.opening.active;
  if(run){
   schedule();
-  if(!time&&!moving&&now-prev<32)return;
+  if(!time&&!moving&&!zooming&&now-prev<32)return;
   driveTime+=Math.min(.12,prev?(now-prev)/1000:0);prev=now
  }
  if(oilOn!==wet||run){body.userData.drive?.(driveTime,wet,.033*Math.sin(1.77*driveTime));oilOn=wet}
  draw()
 }
 function go(p,d=640){
+ targetZoom=null;startX=offsetX;startY=offsetY;
  from=state.slice();wanted=[p[0],p[1],p[2],p[3]||0,p[4]||0,p[5]||0];
  wanted[0]=from[0]+((wanted[0]-from[0])%360+540)%360-180;
  time=quiet.matches?0:d;
  if(wanted.every((v,i)=>Math.abs(v-from[i])<.0002))time=0;
  if(meter){clearTimeout(zoomHide);meter.hidden=true;meter.textContent=Math.round(wanted[2]*100)+'%'}
- edgeFade(time>230);at=performance.now();turnAge=0;if(!time)state=wanted.slice();schedule()
+ edgeFade(time>230);at=performance.now();turnAge=0;if(!time){offsetX=offsetY=0;state=wanted.slice()}schedule()
 }
 function focus(i,instant=false){
  mode=i;prev=0;toggleTop('');go(poses[i],instant?0:[815,850,875,1030][i])
@@ -305,9 +310,14 @@ function inspect(i){
  const p=low&&below[i]?below[i]:pinAngles[i];if(!p)return;
  toggleTop('');go([p[0],p[1],1,0,mode===3||i===2||i===9?1:0,mode===3?1:0],670)
 }
-function zoom(factor){
- stopTween();state[2]=clamp(state[2]*factor,.64,2.1);
- schedule();requestAnimationFrame(indicate)
+function zoom(factor,x,y){
+ if(time)stopTween();
+ if(targetZoom===null)zoomAt=performance.now()-12;
+ targetZoom=clamp((targetZoom??state[2])*factor,.64,8);
+ const r=canvas.getBoundingClientRect();
+ anchorX=x==null?0:clamp((x-r.left)/r.width-.5,-.5,.5);
+ anchorY=y==null?0:clamp(.5-(y-r.top)/r.height,-.5,.5);
+ schedule()
 }
 ui.onclick=e=>{
  const b=e.target.closest('[data-view]');if(!b)return;
@@ -336,7 +346,7 @@ function basis(){
 }
 canvas.onpointerdown=e=>{
  if(e.button!==0)return;
- stopTween();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);basis()
+ targetZoom=null;stopTween();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);basis()
 };
 canvas.onpointermove=e=>{
  if(!pointers.has(e.pointerId)||!gesture)return;
@@ -346,7 +356,7 @@ canvas.onpointermove=e=>{
   const dist=Math.max(8,Math.hypot(b.x-a.x,b.y-a.y));
   const delta=(g.a.y+g.b.y-a.y-b.y)*.5;
   const factor=Math.abs(dist-g.gap)<6&&Math.abs(delta)>6?Math.exp(delta*.005):dist/g.gap;
-  state[2]=clamp(g.base[2]*factor,.64,2.1);requestAnimationFrame(indicate)
+  zoom(g.base[2]*factor/(targetZoom??state[2]),(a.x+b.x)/2,(a.y+b.y)/2)
  }else{
   const dx=a.x-g.a.x,dy=a.y-g.a.y;
   if(Math.abs(dx)+Math.abs(dy)<2)return;
@@ -363,7 +373,7 @@ canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=release;
 // touch screens use Pointer Events above; WebKit reports a separate gesture.
 function onWheel(e){
  if(!e.deltaY||!(e.ctrlKey||e.metaKey||e.altKey))return;
- e.preventDefault();e.stopPropagation();zoom(Math.exp(-clamp(e.deltaY,-72,72)*.009))
+ e.preventDefault();e.stopPropagation();zoom(Math.exp(-clamp(e.deltaY,-72,72)*.009),e.clientX,e.clientY)
 }
 root.addEventListener('wheel',onWheel,{passive:false});
 let prevScale=1;
