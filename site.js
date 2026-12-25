@@ -650,8 +650,9 @@ $('#rig canvas').addEventListener('webglcontextlost',()=>{if(!fallback){flat();p
 $('#rig canvas').addEventListener('webglcontextrestored',()=>{
  if(studio&&liveViews){fallback=false;$('.studio').classList.remove('no3d');$('#views').onclick=liveViews;studio.focus(painted||0,true);update()}
 });
-let stored=false;
-try{stored=localStorage.getItem('og-white-language')==='en'}catch(e){}
-language(stored);update();
+// Keep the visitor's language choice. New and storage-restricted visits open in English.
+let startInEnglish=true;
+try{startInEnglish=localStorage.getItem('og-white-language')!=='zh'}catch(e){}
+language(startInEnglish);update();
 
 })();
