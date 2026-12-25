@@ -23,14 +23,14 @@ if(!location.hash || location.hash==='#opening'){
 <link rel="stylesheet" href="studio.css">
 <script defer src="music.js"></script>
 <script defer src="recovery.js"></script>
-<link rel="stylesheet" href="finale.css">
+<link rel="stylesheet" href="finale.css?v=team1">
 <script defer src="assets/flight-path.js"></script>
 <script defer src="formation.js"></script>
 <link rel="stylesheet" href="motion09.css">
 <script defer src="assets/chart09.js"></script>
 <script defer src="geometry09.js"></script>
 <script defer src="dispatch09.js"></script>
-<script defer src="site.js"></script>
+<script defer src="site.js?v=team1"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sheet" xmlns="http://www.w3.org/2000/svg">
@@ -88,7 +88,7 @@ if(!location.hash || location.hash==='#opening'){
 <a href="#tests" data-en="Oil recovery">回收量</a>
 <a href="#link" data-en="Dispatch">协作调度</a>
 <a href="#fleet" data-en="Formation">编队全景</a>
-<a href="#team" aria-haspopup="dialog" data-en="Team">团队</a>
+<a href="#team" data-en="Team">团队</a>
 </nav>
 <div class="tools">
 <button id="music" type="button" aria-pressed="false" aria-label="背景音乐"><span aria-hidden="true" class="eq"><i></i><i></i><i></i><i></i><i></i></span><span class="music-state">音乐</span></button>
@@ -254,17 +254,22 @@ if(!location.hash || location.hash==='#opening'){
 
   <a href="#link" id="toFormation"><svg><use href="#arrow"/></svg><span data-en="Dispatch">返回协作调度</span></a>
 </div>
-</section></main>
-<dialog id="about" aria-labelledby="team-name">
- <div class="dialogbar"><h3 data-en="Our team">团队</h3><button class="close" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
- <div class="ourStory"><div>
+</section>
+<section id="team" aria-labelledby="team-name">
+ <div class="teamCopy">
+ <p class="eyebrow" data-en="Our team">团队</p>
  <h2 id="team-name" data-en="It started with a sponge.">从一块海绵开始。</h2>
  <div class="story"><p data-en="We are a student team. When our coach introduced us to graphene-based sponges, we had a question. How could a sponge stay in contact with a slick as waves pass beneath it?">我们是一支学生团队。指导老师向我们介绍石墨烯基海绵时，我们有了一个问题。海浪一直在动，怎样让海绵始终贴着油膜？</p>
 <p data-en="We’re developing OleoGuard for offshore crews and spill responders. This belt and roller design is a study. Tank trials will investigate the effects of waves and belt speed on oil recovery.">我们为海上平台和清污队设计了 OleoGuard。这套分块海绵带和双辊取油机构仍是研究方案。我们还需要在水槽里测量浪况和带速对回收量的影响。</p>
-<button class="text-link" data-dialog="credits"><span data-en="Sources and credits">资料与署名</span><svg><use href="#forward"/></svg></button></div>
- </div><img loading="lazy" src="assets/angle-6.webp" alt="OleoGuard M1 结构分解" data-alt="M1 exploded assembly"></div>
- <div class="aboutBack"><a href="#overview" class="back"><span data-en="Overview">回到概览</span><svg><use href="#arrow"/></svg></a><button class="film-open watch"><svg><use href="#play"/></svg><span data-en="Replay opening">重播开场</span></button></div>
-</dialog>
+ </div>
+ <div class="teamActions">
+  <button class="text-link" data-dialog="credits" aria-haspopup="dialog"><span data-en="Sources and credits">资料与署名</span><svg><use href="#forward"/></svg></button>
+  <button class="film-open watch"><svg><use href="#spin"/></svg><span data-en="Replay opening">重播开场</span></button>
+ </div>
+ </div>
+ <div class="teamArt"><img loading="lazy" src="assets/angle-6.webp" alt="OleoGuard M1 结构分解" data-alt="M1 exploded assembly"></div>
+</section>
+</main>
 <button id="advance" type="button" hidden><span class="goVerb">下一节</span><strong></strong><svg viewBox="0 0 24 24"><use href="#down"/></svg></button>
 <dialog class="paper" id="plan" aria-labelledby="plan-name">
 <div class="dialogbar"><h3 id="plan-name" data-en="Guide arms · Plan view">导流机构 · 俯视图</h3><button class="close" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>

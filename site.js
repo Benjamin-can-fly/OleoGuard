@@ -118,7 +118,6 @@ all('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();
  d.addEventListener('close',()=>{
   if($('dialog[open]')||window.opening.active)return;
-  if(location.hash==='#team')history.replaceState(null,'','#overview');
   if(index===7)bridge.resume();restartCycle();if(index===6)fleet.resume();if(index===5)recovery.resume();if(index===4)processView.resume();
   studio?.drive(!document.hidden&&index>0&&index<4)
  });
@@ -342,12 +341,13 @@ function showStep(i,anim=true){
 
 // Chapter state is discrete. Only the outgoing and incoming DOM planes move.
 // Oil extraction has three camera presets, all inside the same chapter.
-const nav=all('nav a'),advance=$('#advance'),page=$('#page');
-const ids=['overview','principle','principle-2','principle-3','process','tests','fleet','link'];
-const order=[0,1,4,5,7,6];
-const titles={0:['回到概览','Overview'],1:['工作原理','How it works'],4:['收油特写','Extraction'],5:['回收量','Oil recovery'],7:['协作调度','Dispatch'],6:['编队全景','Formation']};
+const nav=all('#nav a'),advance=$('#advance'),page=$('#page');
+const ids=['overview','principle','principle-2','principle-3','process','tests','fleet','link','team'];
+// Scroll, swipe, keyboard and the corner button follow the visible navigation.
+const order=nav.map(a=>ids.indexOf(a.hash.slice(1)));
+const shortTitles={overview:['回到概览','Overview'],process:['收油特写','Extraction']};
 const clamp=x=>Math.max(0,Math.min(1,x));
-const lab=$('.lab'),planes=[lab,$('#process'),$('#tests'),$('#link'),$('#fleet')];
+const lab=$('.lab'),planes=[lab,...nav.slice(2).map(a=>$(a.hash))];
 const ordinal=i=>order.indexOf(i>0&&i<4?1:i);
 const toPage=i=>i<0?-1:Math.max(0,ordinal(i)-1);
 const navLine=document.createElement('i');
@@ -366,7 +366,7 @@ function controls(){
  if(index<0||window.opening.active){advance.hidden=true;return}
  const onAux=index===6&&fleet.inSimulation;
  const k=onAux?6:order[(ordinal(index)+1)%order.length],last=k===0;
- const label=titles[k][+en],verb=last?'':tr('下一节','Next');
+ const label=shortTitles[ids[k]]?.[+en]??nav[ordinal(k)].textContent,verb=last?'':tr('下一节','Next');
  advance.hidden=false;
  advance.querySelector('.goVerb').textContent=verb;
  advance.classList.toggle('last',last);
@@ -409,7 +409,7 @@ function transition(old,n,dir,within){
    {opacity:1,transform:'none',offset:1}
  ],duration-78,within?102:122,'cubic-bezier(.23,.76,.2,1)');
  if(!within&&!ocean){
-   const content=dest.querySelector(n===0?(index===0?'.intro':'.caption'):'.detailCopy,.rc-display,.linkCopy,.mission');
+   const content=dest.querySelector(n===0?(index===0?'.intro':'.caption'):'.detailCopy,.rc-display,.linkCopy,.mission,.teamCopy');
    if(content)animate(content,[{opacity:0,translate:'0 '+(dir*18)+'px'},{opacity:1,translate:'0 0'}],441,184);
    if(macro)animate($('.detailFrame video'),[{scale:'1.08'},{scale:'1'}],827,119)
  }
@@ -568,7 +568,7 @@ window.addEventListener('keydown',e=>{
  if(e.key===' '&&e.target.closest('button,a'))return;
  if(!['PageUp','PageDown',' ','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
  e.preventDefault();if(e.repeat)return;
- if(e.key==='Home'||e.key==='End')return navigate(e.key==='Home'?0:6);
+ if(e.key==='Home'||e.key==='End')return navigate(e.key==='Home'?order[0]:order.at(-1));
  next((['PageUp','ArrowUp'].includes(e.key)||e.shiftKey)?-1:1)
 });
 let finger=null;
@@ -592,7 +592,6 @@ document.addEventListener('visibilitychange',()=>{
 function syncHash(){
  if(window.opening.active)return;
  const k=location.hash.slice(1),i=k==='dispatch'?6:ids.indexOf(k);
- if(k==='team'){if(index<0)follow(0,{instant:true});dialog($('#about'));return}
  if($('dialog[open]'))clearDialogs();
  follow(i<0?0:i,{instant:index<0,aux:k==='dispatch'})
 }
@@ -601,7 +600,6 @@ window.addEventListener('hashchange',syncHash);
 if('scrollRestoration'in history)history.scrollRestoration='manual';
 all('#page a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
- if(a.hash==='#team'){e.preventDefault();dialog($('#about'));return}
  const k=a.hash==='#dispatch'?6:ids.indexOf(a.hash.slice(1));if(k<0)return;
  e.preventDefault();clearDialogs();menu(false);
  if(k===4)processCue=a.classList.contains('rc-back')?4:a.classList.contains('processLink')?(index===3?3:2):0;

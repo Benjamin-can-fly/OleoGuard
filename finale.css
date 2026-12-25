@@ -33,17 +33,18 @@
 #page #rig .spots button.on:after,#page #rig .spots button:hover:after{background:#11657e;box-shadow:0 0 0 1px #145b7588,0 1px 5px #01203240}
 #page #rig .spots button.on:after{width:13px;height:13px}
 #page #rig .pinLabel{letter-spacing:.006em}
-#about{width:min(88vw,1220px);max-height:88svh;padding:0 clamp(22px,3.7vw,66px);border-radius:18px;background:white;color:var(--ink)}
-#about .dialogbar{border-bottom:1px solid #e2e7e9}
-#about h3{margin:0;font-size:clamp(15px,1.15vw,22px)}
-#about .close{width:36px;height:36px;border-radius:50%;justify-content:center;background:#eff2f4}
-.ourStory{display:grid;grid-template-columns:46% 54%;align-items:center;padding:3.6vh 0 3.2vh}
-#about h2{font-size:clamp(26px,2.65vw,46px);margin:0 0 .78em}
-#page #about .story p{font-size:clamp(14px,1.075vw,19px);line-height:1.76;margin:0 0 .9em;text-wrap:pretty;max-width:31em}
-#about img{width:100%;object-fit:contain;max-height:50vh}
-.aboutBack{display:flex;align-items:center;gap:2.2em;padding:1.2em 0;border-top:1px solid #e2e7e9}
-#page #about .back svg{transform:none;rotate:0deg}
-#page .ourStory .text-link{color:#145973}
+#page #team{--section:"07";display:grid;align-items:center;grid-template-columns:41% 59%;grid-template-rows:minmax(0,1fr);padding:var(--bar) var(--edge) calc(var(--floor) + var(--buttonHeight))}
+#team .teamCopy{max-width:58ch;z-index:1}
+#team .teamActions{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(1.2em,2.4vw,3.5em)}
+#team .teamActions button{min-height:42px;white-space:nowrap}
+#team .text-link{color:var(--key)}
+#team .teamArt{position:relative;height:100%;overflow:clip;pointer-events:none}
+#team .teamArt img{position:absolute;max-width:none;width:129%;height:126%;top:50%;left:52%;transform:translate(-50%,-47%);object-fit:contain}
+@media(min-width:761px) and (max-height:540px){
+ #page #team{padding-top:calc(var(--bar) * .86);padding-bottom:1em;grid-template-columns:48% 52%}
+ #page #team .story p{line-height:1.5;margin-bottom:.55em}
+ #page #team .teamActions button{min-height:32px;font-size:12px}
+}
 #dispatchView,#formation{position:absolute;inset:0}
 #toFormation{position:absolute;right:var(--edge);bottom:var(--dock,4%);padding:.95em 1.55em;background:var(--ink);color:white;border-radius:4em;font-size:clamp(13px,1vw,20px);transition:background-color .2s}
 #toFormation svg{rotate:180deg}
@@ -193,10 +194,12 @@
  #page #fleet .wideDock{bottom:2%}
  #toFormation{bottom:2%;font-size:12px}
  #page #fleet .transport-fleet{bottom:10%}
- #about{width:92vw}
- .ourStory{display:block;padding:2.5vh 0 0}
- #about img{height:28svh}
- #about .dialogbar{padding:14px 0}
+ #page #team{--title:clamp(25px,7.4vw,38px);--kicker:12px;--copy:14px;grid-template-columns:100%;grid-template-rows:min(28svh,52vw) auto;align-content:safe center;gap:1.5svh;padding:calc(var(--bar) + 6px) var(--edge) calc(var(--floor) + var(--buttonHeight) + 14px)}
+ #team .teamArt{grid-row:1}
+ #team .teamArt img{left:50%;height:148%;width:122%}
+ #page #team .story p{line-height:1.6;margin-bottom:.7em}
+ #team .teamActions{column-gap:1.15em}
+ #team .teamActions button{font-size:12px;gap:6px}
 }
 @media(max-width:760px) and (min-aspect-ratio:3/5){
  #horizon{width:100%;top:9%}
