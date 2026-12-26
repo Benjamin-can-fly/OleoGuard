@@ -18,7 +18,7 @@ function createDispatch09(){
   if(wanted===streaming)return;
   streaming=wanted;
   if(!wanted){waves.pause();return}
-  if(!waves.hasAttribute('src'))waves.src='assets/chart09.mp4';
+  if(!waves.hasAttribute('src'))waves.src='assets/chart09.mp4?v=uhd1';
   waves.play().catch(()=>{if(streaming&&waves.error)videoIssue=true})
  }
  waves.addEventListener('error',()=>{videoIssue=true;streaming=false;paint()});
@@ -179,7 +179,8 @@ function createDispatch09(){
  function request(){tide();if(active()&&!frameId)frameId=requestAnimationFrame(loop)}
  function fit(){
   W=C.clientWidth;H=C.clientHeight;if(!W||!H)return;
-  dpr=Math.min(2,Math.max(1,Math.sqrt(2260000/(W*H))),Math.max(1.38,window.devicePixelRatio||1));C.width=Math.round(W*dpr);C.height=Math.round(H*dpr);
+  dpr=Math.min(2.5,Math.sqrt(4194304/(W*H)),Math.max(1.5,window.devicePixelRatio||1));
+  C.width=Math.round(W*dpr);C.height=Math.round(H*dpr);
   s=Math.min(W/134,H/102);cx=W*.5;cy=H*.473;stone=null;paint();request()
  }
  // Geometry is always plotted in the same chart space, including across

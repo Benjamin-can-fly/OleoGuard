@@ -160,9 +160,9 @@ function createFleet(){
  function plate(key){
   if(plates.has(key))return plates.get(key);
   const poster=new Image(),v=document.createElement('video');
-  poster.onload=paint;poster.src='assets/'+key+'.jpg';
+  poster.onload=paint;poster.src='assets/'+key+'.jpg?v=uhd1';
   v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.disablePictureInPicture=true;
-  v.setAttribute('aria-hidden','true');v.src='assets/'+key+'.mp4';
+  v.setAttribute('aria-hidden','true');v.src='assets/'+key+'.mp4?v=uhd1';
   v.onloadeddata=paint;v.onseeked=paint;
   $('.sea').appendChild(v);
   const a={poster,v};plates.set(key,a);return a
@@ -399,7 +399,7 @@ function createFleet(){
   if(!live()||!area.clientWidth)return;
   const salt=plates.get('clean'),oil=plates.get(model.key);
   if(!salt||!oil)return;
-  const ww=Math.round(Math.min(1800,Math.max(900,area.clientWidth*Math.max(1.55,window.devicePixelRatio))));
+  const ww=Math.round(Math.min(2400,Math.max(900,area.clientWidth*Math.max(1.65,window.devicePixelRatio))));
   if(canvas.width!==ww){canvas.width=ww;canvas.height=Math.round(ww/1.5)}
   ctx.setTransform(ww/900,0,0,canvas.height/600,0,0);
   const pair=[salt,oil],ok=pair.every(p=>p.v.readyState>=2&&!p.v.error);

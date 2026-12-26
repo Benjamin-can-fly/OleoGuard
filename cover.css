@@ -11,7 +11,7 @@ html.cinematic #cover,#cover.leaving{
 }
 #cover.leaving{pointer-events:none;animation:exitFilm .38s cubic-bezier(.29,.05,.21,1) both}
 @keyframes exitFilm{to{opacity:0}}
-.screen{isolation:isolate;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#010305 url(assets/poster.jpg) no-repeat center / cover}
+.screen{isolation:isolate;position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#010305 url(assets/poster.jpg?v=uhd1) no-repeat center / cover}
 .screen :is(video,.air){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #cover.fault video{visibility:hidden}
 #cover.fault .transport{display:none}
@@ -46,7 +46,7 @@ html.cinematic #cover,#cover.leaving{
 @media (max-aspect-ratio: 13/10){
  .screen{background:#010305}
  .screen :is(video,.air){height:calc(var(--scale,1) * 100%);inset:auto 0;top:50%;transform:translateY(-50%);object-position:var(--framing,50%) center}
- #cover.fault .screen{background:#010305 url(assets/poster.jpg) center/contain no-repeat}
+ #cover.fault .screen{background:#010305 url(assets/poster.jpg?v=uhd1) center/contain no-repeat}
  #cover.at-sea .simulated{display:block}
 }
 @media(max-width:760px){

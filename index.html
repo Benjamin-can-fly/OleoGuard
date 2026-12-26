@@ -13,24 +13,25 @@ if(!location.hash || location.hash==='#opening'){
 }
 </script>
 <link rel="stylesheet" href="site.css?v=detail2">
-<link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="cover.css?v=uhd1">
+<script defer src="cinema.js?v=uhd1"></script>
 <script defer src="cover.js"></script>
 <script defer src="assets/field.js"></script>
 <script defer src="craft.js"></script>
-<script defer src="fleet.js"></script>
+<script defer src="fleet.js?v=uhd1"></script>
 <link rel="stylesheet" href="mission.css">
 <link rel="stylesheet" href="recovery.css">
 <link rel="stylesheet" href="studio.css">
 <script defer src="music.js"></script>
-<script defer src="recovery.js"></script>
+<script defer src="recovery.js?v=uhd1"></script>
 <link rel="stylesheet" href="finale.css?v=team1">
 <script defer src="assets/flight-path.js"></script>
-<script defer src="formation.js"></script>
+<script defer src="formation.js?v=uhd1"></script>
 <link rel="stylesheet" href="motion09.css">
 <script defer src="assets/chart09.js"></script>
 <script defer src="geometry09.js"></script>
-<script defer src="dispatch09.js"></script>
-<script defer src="site.js?v=detail2"></script>
+<script defer src="dispatch09.js?v=uhd1"></script>
+<script defer src="site.js?v=uhd1"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sheet" xmlns="http://www.w3.org/2000/svg">
@@ -52,7 +53,7 @@ if(!location.hash || location.hash==='#opening'){
 <section id="cover" aria-label="太平洋 · 开场" data-label="Pacific · Opening" aria-hidden="true">
   <div class="screen">
     <video id="introFilm" muted playsinline webkit-playsinline preload="none" disablepictureinpicture
-      data-file="assets/pacific.mp4" poster="assets/poster.jpg" aria-hidden="true"></video>
+      data-file="assets/pacific.mp4?v=uhd1" poster="assets/poster.jpg?v=uhd1" aria-hidden="true"></video>
   </div>
   <div class="signature"><img src="assets/mark.svg" alt=""><span>OleoGuard</span></div>
   <div class="command">
@@ -137,7 +138,7 @@ if(!location.hash || location.hash==='#opening'){
 </section>
 </div>
 <section id="process" aria-labelledby="macroTitle">
- <div class="detailFrame"><video id="macroFilm" playsinline muted preload="metadata" disablepictureinpicture src="assets/process.mp4" poster="assets/process.jpg" aria-label="海绵接触油膜，过辊挤压并回弹的三维演示" data-label="Sponge pickup, squeezing and release in a 3D animation"></video></div>
+ <div class="detailFrame"><video id="macroFilm" playsinline muted preload="metadata" disablepictureinpicture data-file="assets/process.mp4?v=uhd1" data-poster="assets/process.jpg?v=uhd1" aria-label="海绵接触油膜，过辊挤压并回弹的三维演示" data-label="Sponge pickup, squeezing and release in a 3D animation"></video></div>
  <div class="detailCopy">
   <p class="eyebrow"><span data-en="Extraction · 3D study">收油特写 · 原理演示</span><span id="macroPart"></span></p>
   <h2 id="macroTitle"></h2><p id="macroText" class="lead"></p>
@@ -187,7 +188,7 @@ if(!location.hash || location.hash==='#opening'){
 <section id="fleet" aria-label="多机协作" data-label="Fleet coordination">
 <div id="formation">
  <div id="horizon">
-  <video id="formationFilm" muted playsinline preload="none" disablepictureinpicture poster="assets/formation.jpg" data-file="assets/formation.mp4" aria-label="五台机器人协同回收，镜头拉远至四组二十台" data-label="Five skimmers spread across an oil slick. A wider view reveals four teams of five."></video>
+  <video id="formationFilm" muted playsinline preload="none" disablepictureinpicture data-poster="assets/formation.jpg?v=uhd1" data-file="assets/formation.mp4?v=uhd1" aria-label="五台机器人协同回收，镜头拉远至四组二十台" data-label="Five skimmers spread across an oil slick. A wider view reveals four teams of five."></video>
   <canvas id="radio" aria-hidden="true"></canvas>
   <div id="formations" role="group" aria-label="选择一台机器人" data-label="Inspect a robot"></div>
   <div id="focusTag" class="seaTag" aria-hidden="true" hidden><span></span></div>

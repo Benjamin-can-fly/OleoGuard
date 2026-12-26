@@ -18,20 +18,22 @@ function createFormation(sim){
  // Short message pulses between projected decks. The lines are a communication
  // legend, never oil, cleared area or path-planning guides.
  const plate=q('#radio'),signal=plate.getContext('2d');
- let inked=false;
+ // Repaint only the old signal paths, even on a full 4K overlay.
+ const traces=[];
  function transmit(t){
   const w=railWidth,h=railHeight;
-  if(inked){signal.clearRect(0,0,w,h);inked=false}
+  for(const rect of traces)signal.clearRect(...rect);
+  traces.length=0;
   if(reduced.matches||!w||clean||selected>=0||hover>=0||t<.51||t>10.98)return;
-  const pix=Math.min(1.45,window.devicePixelRatio||1);
+  const pix=Math.min(2.5,Math.max(1.45,window.devicePixelRatio||1),Math.sqrt(8294400/(w*h)));
   if(plate.width!==Math.round(w*pix)||plate.height!==Math.round(h*pix)){plate.width=Math.round(w*pix);plate.height=Math.round(h*pix)}
   signal.setTransform(pix,0,0,pix,0,0);
   const pen=Math.min(1.42,Math.max(.68,w/1660));
   function wave(a,b,birth,life){
    const u=(t-birth)/life;if(u<=0||u>=1||boats[a].hidden||boats[b].hidden)return;
-   inked=true;
    const x=xy[a][0]*w,y=xy[a][1]*h,X=xy[b][0]*w,Y=xy[b][1]*h;
    const arc=Math.min(.049*h,Math.hypot(X-x,Y-y)*.247);
+   traces.push([Math.min(x,X)-32,Math.min(y,Y)-arc-32,Math.abs(X-x)+64,Math.abs(Y-y)+arc+64]);
    function at(z){return [x+(X-x)*z,y+(Y-y)*z-4*z*(1-z)*arc]}
    const head=at(u),tail=at(Math.max(0,u-.34)),alpha=Math.min(1,6*u,4*(1-u));
    signal.save();signal.globalAlpha=alpha;
@@ -215,7 +217,7 @@ function createFormation(sim){
  }
  function jump(t,advance=play){
    selected=hover=-1;play=advance;
-   if(fallback)film.poster='assets/formation'+(t>=11.22?'-20':t>=5.97?'-10':'')+'.jpg';
+   if(fallback)film.poster='assets/formation'+(t>=11.22?'-20':t>=5.97?'-10':'')+'.jpg?v=uhd1';
    else{film.currentTime=t}
    paint(t);run()
  }
@@ -264,7 +266,7 @@ function createFormation(sim){
    sim.visible(live&&dispatch);
    if(held)sim.suspend();else if(live&&dispatch)sim.resume();
    if(ocean&&!ready){
-     ready=true;film.muted=!document.getElementById('music').matches('[aria-pressed=true]');film.src=film.dataset.file;film.load()
+     ready=true;film.poster=film.dataset.poster;film.muted=!document.getElementById('music').matches('[aria-pressed=true]');film.src=film.dataset.file;film.load()
    }
    if(ocean){
      layout();paint(fallback?coordTime:film.currentTime);

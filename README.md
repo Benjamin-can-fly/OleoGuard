@@ -6,6 +6,10 @@
 
 ![OleoGuard 二十台机器人错位补收](assets/formation-20.jpg)
 
+## 播放画质
+
+桌面端默认以 3840 × 2160、每秒 60 帧播放开场、收油特写和编队全景。三段影片按章节加载。网络较慢时可用[原画质入口](https://oleoguard.21792179.workers.dev/?quality=hd)，也可[指定 4K 播放](https://oleoguard.21792179.workers.dev/?quality=4k)。小屏设备和开启节省流量模式的浏览器会优先使用原版。浏览器无法加载或解码 4K 时会尝试原版。
+
 ## 在电脑上查看
 
 在 GitHub 选择 **Code → Download ZIP**，完整解压后，用 Edge 或 Chrome 打开根目录的 [index.html](index.html)。网页、模型、视频和配乐均可离线运行，无需安装依赖。资料中的外部链接需要联网。

@@ -59,7 +59,13 @@ function createProcessView(){
  return {
   visible(on,start=0){
     if(on===active)return;active=on;
-    held=false;if(on){current=-1;seek(start)}else sync()
+    held=false;
+    if(!on){sync();return}
+    if(!film.hasAttribute('src')){
+      film.poster=film.dataset.poster;
+      film.src=film.dataset.file
+    }
+    current=-1;seek(start)
   },
   suspend(){held=true;sync()},resume(){held=false;sync()},seek,language(value){en=value;current=-1;labels();paint()}
  }
@@ -642,7 +648,7 @@ function loadPart(src){
 async function beginStudio(){
  flat();
  try{
-  await Promise.all([loadPart('assets/three.min.js'), loadPart('base.js'),loadPart('assets/m1-assembly.js'),loadPart('viewer.js?v=detail2')]);
+  await Promise.all([loadPart('assets/three.min.js'), loadPart('base.js'),loadPart('assets/m1-assembly.js'),loadPart('viewer.js?v=uhd1')]);
   studio=setupStage(await prepareHull());
   if(!studio){if(!staticOverhead)photo(painted||0);return}
   fallback=false;

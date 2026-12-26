@@ -330,13 +330,19 @@ ui.onclick=e=>{
  }else if(key==='reset')focus(mode)
  else if(key==='enlarge'||key==='reduce')zoom(key==='enlarge'?1.13:1/1.13)
 };
+let lastDensity=0;
 function resize(){
  const w=Math.round(canvas.clientWidth),h=Math.round(canvas.clientHeight);
- if(!w||!h||w===W&&h===H)return;
+ const density=window.devicePixelRatio||1;
+ if(!w||!h||(w===W&&h===H&&density===lastDensity))return;
+ lastDensity=density;
  W=w;H=h;
- const px=Math.min(2.2,Math.max(window.devicePixelRatio,1.34),1990/w,1630/h);
+ // Supersample thin rails and panel seams. The orthographic frustum stays
+ // in CSS units, so a denser buffer never changes framing or hit targets.
+ const px=Math.min(2.6,Math.max(1.55,density*1.14),Math.sqrt(5242880/(w*h)),4096/w,3072/h);
  renderer.setSize(Math.round(w*px),Math.round(h*px),false);schedule()
 }
+window.addEventListener('resize',resize);
 new ResizeObserver(resize).observe(canvas);resize();
 let gesture=null;
 function basis(){

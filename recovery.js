@@ -216,7 +216,7 @@ function recoveryCell(canvas){
   c.setTransform(unit,0,0,unit,X*unit,0);fn();return el
  }
  function resize(){
-  const target=Math.max(650,Math.min(1580,Math.round(canvas.clientWidth*Math.max(devicePixelRatio,1.5))));
+  const target=Math.max(650,Math.min(2048,Math.round(canvas.clientWidth*Math.max(devicePixelRatio,1.65))));
   if(canvas.width===target&&front)return;
   canvas.width=canvas.height=target;unit=target/W;
   back=layer(background);front=layer(cover);c=canvas.getContext('2d');
