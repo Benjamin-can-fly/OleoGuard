@@ -1,9 +1,29 @@
-// Kept separate from the opening film. A chapter jump is local to the extraction study.
+// Hold the last frame of a chosen step while the visitor reads. A scrub or
+// explicit Play can leave step mode. Use the media clock, never a wall timer.
+function clipStops(video,cuts,onStop){
+ let part=-1,stopped=false;
+ function select(i){part=i;stopped=false}
+ function at(t){return cuts.reduce((n,k,i)=>t>=k?i:n,0)}
+ function check(){
+  const end=cuts[part+1];
+  if(part<0||!end||stopped||video.seeking||video.currentTime<end-.055)return;
+  stopped=true;
+  onStop();
+  video.pause();
+  // Return to a frame before the cut even after a slow decode or background tab.
+  if(video.currentTime>=end)video.currentTime=end-.065
+ }
+ video.addEventListener('timeupdate',check);
+ video.addEventListener('seeked',check);
+ return {select,check,at,release(){select(-1)},get stopped(){return stopped},
+  index(t){return part<0?at(t):part}}
+}
+
 function createProcessView(){
  const root=document.getElementById('process'),q=s=>root.querySelector(s);
  const film=q('video'),scrub=q('#macroSlider'),toggle=q('#macroToggle'),time=q('time');
  const parts=[...root.querySelectorAll('[data-clip]')];
- const cuts=[0,6.5,10,16,21,29],reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const cuts=[0,6.5,10,16,21],duration=29,reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const details=[
   ['油膜先碰到哪里？','First contact','看水线两侧。海绵端面先触油，侧壁随下探逐渐变深，水面的油膜随之收窄。提起后再浸一次，观察油留在了哪里。','Watch both sides of the waterline. Oil wets the end of the sponge, then darkens its sides as the film shrinks. A second dip shows where the oil stays.'],
   ['沿着孔隙，向里走','Inside the pores','镜头进入海绵内部。放大的孔壁彼此相连，浮油沿孔壁向内铺展。这段动画用来解释吸附过程，孔径和流速都经过放大处理。','In this magnified view, connected pores give oil a path into the sponge. The shape of the pores and the speed of flow are illustrative.'],
@@ -12,14 +32,16 @@ function createProcessView(){
   ['从集液盘到暂存罐','From tray to tank','刮液唇贴近辊面，把挤出的油引入下方的集液盘，再经弯管送到暂存罐。让油沿着结构流动，能否减少船体起伏带来的飞溅，还要用水槽实验验证。','A wiper guides oil from the roller into a tray. A bent pipe connects the tray to the reservoir. Tank trials will test how well this layout limits splash as the hull pitches.']
  ];
  let held=false,current=-1,en=false,active=false,ticket=0,paused=reduce.matches,drag=false;
+ const stops=clipStops(film,cuts,()=>{paused=true});
  function labels(){
   const on=!film.paused&&!film.ended;
   toggle.setAttribute('aria-pressed',String(on));
-  toggle.setAttribute('aria-label',en?(on?'Pause the sequence':'Play the sequence'):(on?'暂停特写':'播放特写'))
+  toggle.title=on?(en?'Pause':'暂停'):(en?'Play continuously':'连续播放');
+  toggle.setAttribute('aria-label',toggle.title)
  }
  function paint(){
-  const t=Math.min(cuts.at(-1),film.currentTime||0);
-  const i=parts.reduce((n,b,k)=>t>=cuts[k]?k:n,0);
+  const t=Math.min(duration,film.currentTime||0);
+  const i=stops.index(t);
   if(current!==i){
    current=i;
    q('#macroPart').textContent='0'+(i+1)+' / 05';q('#macroTitle').textContent=details[i][+en];q('#macroText').textContent=details[i][2+Number(en)];
@@ -36,10 +58,10 @@ function createProcessView(){
    if(note.textContent!==label[+en])note.textContent=label[+en]
   }
   if(!drag)scrub.value=Math.round(t*1000);
-  scrub.style.setProperty('--time',(100*t/cuts.at(-1))+'%');
+  scrub.style.setProperty('--time',(100*t/duration)+'%');
   time.textContent='00:'+String(Math.floor(t)).padStart(2,'0');
  }
- function tick(){ticket=0;paint();if(active&&!drag&&!film.paused&&!document.hidden)ticket=requestAnimationFrame(tick)}
+ function tick(){ticket=0;stops.check();paint();if(active&&!drag&&!film.paused&&!document.hidden)ticket=requestAnimationFrame(tick)}
  function sync(){
   if(!active||held||paused||document.hidden||drag){film.pause();cancelAnimationFrame(ticket);ticket=0}
   else if(film.paused)film.play()?.catch(()=>labels());
@@ -48,15 +70,24 @@ function createProcessView(){
  film.addEventListener('play',()=>{labels();if(!ticket)tick()});
  film.addEventListener('pause',labels);film.addEventListener('seeked',paint);
  film.addEventListener('ended',()=>{paused=true;paint();labels()});
- function seek(i){film.currentTime=cuts[i]+.025;paused=reduce.matches;paint();sync()}
+ function seek(i){stops.select(i);film.currentTime=cuts[i]+.025;paused=reduce.matches;paint();sync()}
  parts.forEach((b,i)=>b.onclick=()=>seek(i));
- film.onclick=toggle.onclick=()=>{paused=!film.paused;if(film.ended){film.currentTime=0;paused=false}sync()};
+ film.onclick=toggle.onclick=()=>{
+  paused=!film.paused;
+  if(!paused){
+   if(film.ended)film.currentTime=0;
+   else if(stops.stopped)film.currentTime=cuts[current+1]+.025;
+   stops.release()
+  }
+  sync()
+ };
  scrub.addEventListener('pointerdown',()=>{drag=true;sync()});
- scrub.addEventListener('input',()=>{film.currentTime=Number(scrub.value)/1000;paint()});
+ scrub.addEventListener('input',()=>{const t=Number(scrub.value)/1000;stops.select(stops.at(t));film.currentTime=t;paint()});
  function up(){if(drag){drag=false;sync()}}
  for(const e of ['change','pointerup','pointercancel','blur'])scrub.addEventListener(e,up);
  document.addEventListener('visibilitychange',sync);
  return {
+  get part(){return Math.max(0,current)},
   visible(on,start=0){
     if(on===active)return;active=on;
     held=false;
@@ -253,7 +284,7 @@ function annotate(w,h,k,over,points){
  projection=[w,h,k,over,points];
  const mode=over?0:k,ids=selection[mode],key=mode+'-'+String(over);
  if(modeKey!==key){lastLayout='';shownKey='';
-   modeKey=key;currentPin=sequence[mode][0];heldPin=false;hotspots.replaceChildren();cycleSoon(mode?2440:3300);
+   modeKey=key;currentPin=mode===2&&step===2?8:sequence[mode][0];heldPin=false;hotspots.replaceChildren();cycleSoon(mode?2440:3300);
    pins=ids.map(id=>{
     const p=document.createElement('button');p.type='button';
     p.onpointerenter=()=>{if(!rig.classList.contains('turning')&&!rig.querySelector('.held')){heldPin=true;inspectPin(id,true)}};
@@ -315,9 +346,19 @@ new ResizeObserver(stillLabels).observe($('#still'));
 
 const stages=[
  ['双臂导流','Guide the slick','两只导流臂前端张开。加厚的浮体沿水面起伏，下方连续的挡板伸入水中。浮油碰到挡板后沿内侧向中间汇集，抵达正在转动的吸油履带。','The thicker floats ride the waves. A continuous skirt reaches below the surface, guiding the oil along each arm to the moving sponge belt.'],
- ['海绵带起浮油','Lift the oil','履带下端浸入水面，回程的海绵块依次接触浮油。留在条块之间的空隙让油能绕到侧面。带轮继续旋转，把带油的海绵送向上方的压辊。','The belt dips each sponge pad through the film. Gaps let oil reach the sides as well as the tip. The rising belt carries the loaded pads to the press roller.'],
+ ['海绵吸油','Oil uptake','履带下端浸入水面，海绵块依次接触浮油。相邻海绵之间留有空隙，油膜能接触端面和侧壁。','As the belt turns around the lower pulley, the sponge pads dip into the slick. Gaps between the pads let oil reach their sides as well as their tips.'],
+ ['履带向上送油','Lift the oil','看斜坡上的海绵。带轮转动，把吸附浮油的海绵送向上方的压辊。下一排海绵随即接触水面。','Follow the pads up the incline. The belt carries the oil to the press roller as the next row of pads reaches the water.'],
  ['挤油与暂存','Press and store','海绵在压辊和带轮之间被压薄。挤出的油沿辊面流向刮液唇，进入集液盘，再经弯管流入暂存罐。海绵离开辊隙后回弹，随履带返回水面。','The roller and pulley compress each pad. Oil follows the roller to a wiper, then passes through a tray and pipe into the reservoir. The pad springs back on its return to the water.']
 ];
+// Old links to principle-3 still open the press. Absorption and lifting
+// use different angles of the same operating belt.
+const stageRoutes=['overview','principle','principle-2','principle-lift','principle-3'];
+const stageModes=[0,1,2,2,3];
+function aimStage(k,instant){
+ if(!studio)return;
+ if(k===2)studio.poses[2]=step===3?[-9,30,1,0,0,0]:[-38,18,1,0,0,0];
+ studio.focus(k,instant)
+}
 function photo(n){
  const active=fallback&&!motion.matches&&n>=1&&n<=3;
  $('#still').src='assets/'+(active?'motion'+n:'angle-'+n)+'.webp';
@@ -327,17 +368,17 @@ function activeMode(k,instant=false,force=false){
  if(painted===k&&!force)return;
  painted=k;staticOverhead=false;rig.classList.remove('belowHull');
  for(const key of ['top','bottom','exploded'])pressed($('#views [data-view="'+key+'"]'),false);
- heldPin=false;currentPin=sequence[k][0];cycleSoon(3600);lastLayout='';
- photo(k);if(studio)studio.focus(k,instant);
+ heldPin=false;currentPin=k===2&&step===2?8:sequence[k][0];cycleSoon(3600);lastLayout='';
+ photo(k);aimStage(k,instant);
  if(fallback&&!instant)animate($('#still'),[{opacity:.44,scale:'.97'},{opacity:1,scale:'1'}],470)
 }
 function showStep(i,anim=true){
  const dir=i<step?-1:1;
  step=i;
- $('#chapter').textContent='0'+i+' / 03';
+ $('#chapter').textContent='0'+i+' / 04';
  $('#partName').textContent=stages[i-1][+en];$('#partInfo').textContent=stages[i-1][2+(+en)];
  $('[data-dialog="plan"]').hidden=i!==1;$('.processLink').hidden=i===1;
- $('.processLink span').textContent=i===2?tr('看海绵如何带油','See the sponge lift oil'):tr('看压辊如何取油','Watch the rollers up close');
+ $('.processLink span').textContent=i===2?tr('看海绵如何吸油','See oil enter the sponge'):i===3?tr('看履带如何送油','See the belt lift oil'):tr('看压辊如何取油','Watch the rollers up close');
  all('[data-step]').forEach((b,j)=>{pressed(b,j+1===i);b.classList.toggle('past',j+1<i);b.setAttribute('aria-label',stages[j][+en])});
  if(anim){
   animate($('#partName'),[{opacity:0,translate:'0 '+dir*19+'px'},{opacity:1,translate:'0 0'}],525);
@@ -346,7 +387,7 @@ function showStep(i,anim=true){
 }
 
 // Chapter state is discrete. Only the outgoing and incoming DOM planes move.
-// Oil extraction has three camera presets, all inside the same chapter.
+// The four mechanical steps share the studio.
 const nav=all('#nav a'),advance=$('#advance'),page=$('#page');
 const ids=['overview','principle','principle-2','principle-3','process','tests','fleet','link','team'];
 // Scroll, swipe, keyboard and the corner button follow the visible navigation.
@@ -360,7 +401,7 @@ const navLine=document.createElement('i');
 navLine.setAttribute('aria-hidden','true');navLine.className='navLine';$('#nav').append(navLine);
 const stage=$('#overview'),chapter=$('#principle');
 let index=-1,processCue=0,transit=0,gestureAt=-Infinity,wheelSettled=true,queuedTurn=0,gestureSent=false,gestureDistance=0,wheelTimer=0,wheelGeneration=0;
-let endTrip=0,T=0,auto=!motion.matches,runElapsed=0;
+let endTrip=0,T=0,auto=false,runElapsed=0;
 function underline(){
  const node=$('#nav [aria-current]');
  if(!node||!node.offsetWidth)return;
@@ -370,24 +411,24 @@ function underline(){
 new ResizeObserver(underline).observe($('#nav'));document.fonts.ready.then(underline);
 // Keep scrolling chapter-based. The corner control follows the visible sub-step.
 function nextPart(){
- const attr=index>=1&&index<=3?'data-step':index===4?'data-clip':index===6&&!fleet.inSimulation?'data-jump':null;
- if(!attr)return null;
- const list=all('['+attr+']'),i=list.findIndex(b=>b.getAttribute('aria-pressed')==='true');
- return i<0?null:list[i+1]
+ if(section==='principle')return $('[data-step="'+(step+1)+'"]');
+ if(index===4)return $('[data-clip="'+(processView.part+1)+'"]');
+ if(index===6)return $('[data-'+(fleet.inSimulation?'cue':'jump')+'="'+(fleet.part+1)+'"]');
+ return null
 }
 const partObserver=new MutationObserver(()=>{if(index===4||index===6)controls()});
-all('[data-clip],[data-jump]').forEach(b=>partObserver.observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
+all('[data-clip],[data-jump],[data-cue]').forEach(b=>partObserver.observe(b,{attributes:true,attributeFilter:['aria-pressed']}));
 function controls(){
  if(index<0||window.opening.active){advance.hidden=true;return}
  const onAux=index===6&&fleet.inSimulation;
  const k=onAux?6:order[(ordinal(index)+1)%order.length],last=k===0;
  const part=nextPart();
- const label=part?.textContent??shortTitles[ids[k]]?.[+en]??nav[ordinal(k)].textContent,verb=last?'':tr('下一节','Next');
+ const label=part?.textContent??shortTitles[ids[k]]?.[+en]??nav[ordinal(k)].textContent,verb=last?'':tr('下一步','Next');
  advance.hidden=false;
  advance.querySelector('.goVerb').textContent=verb;
  advance.classList.toggle('last',last);
  advance.setAttribute('aria-label',(verb?verb+' ':'')+label);
- advance.dataset.destination=part?(part.dataset.step?ids[+part.dataset.step]:ids[index]):ids[k];
+ advance.dataset.destination=part?(part.dataset.step?stageRoutes[+part.dataset.step]:onAux?'dispatch':ids[index]):ids[k];
  const name=advance.querySelector('strong');
  if(name.textContent!==label){
   name.textContent=label;
@@ -439,7 +480,7 @@ function cycleLabel(){
 function restartCycle(reset=false){
  clearTimeout(T);cycleLabel();
  if(reset){runElapsed=0;chapter.style.setProperty('--progress',0)}
- const span=[0,8100,8000,10400][step]||8000;
+ const span=[0,8100,6600,6600,10400][step]||8000;
  const ready=()=>section==='principle'&&auto&&!window.opening.active&&!document.hidden&&!$('dialog[open]');
  if(!ready())return;
  // Give the visitor the full reading time after each camera move. A slow shader
@@ -450,20 +491,18 @@ function restartCycle(reset=false){
   const now=performance.now(),delta=Math.max(0,now-last);last=now;
   const busy=heldPin||rig.querySelector('.held')||rig.classList.contains('turning')||now<transit;
   if(!busy)runElapsed+=Math.min(140,delta);
-  if(runElapsed>=span){setStep(step%3+1,false);return}
+  if(runElapsed>=span){setStep(step%stages.length+1,false);return}
   chapter.style.setProperty('--progress',clamp(runElapsed/span));
   T=setTimeout(playStep,60)
  }
  playStep()
 }
 function setStep(k,manual){
- if(section!=='principle'||k<1||k>3)return;
- index=k;page.dataset.phase=String(k);showStep(k,step!==k);activeMode(k,false,true);
- chapter.dataset.view=String(k);chapter.style.setProperty('--progress','0');
- if(manual){
-  const id='#'+ids[k];if(id!==location.hash)history.replaceState(null,'',id);
-  auto=!motion.matches
- }
+ if(section!=='principle'||k<1||k>stages.length)return;
+ index=stageModes[k];page.dataset.phase=String(index);showStep(k,step!==k);activeMode(index,false,true);
+ chapter.dataset.view=String(index);chapter.style.setProperty('--progress','0');
+ const id='#'+stageRoutes[k];if(id!==location.hash)history.replaceState(null,'',id);
+ if(manual)auto=false;
  restartCycle(true);controls();
 }
 $('#cycle').onclick=()=>{auto=!auto;restartCycle()};
@@ -475,7 +514,7 @@ rig.addEventListener('pointerdown',stopCamera,{passive:true});
 rig.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||e.altKey)stopCamera()},{passive:true,capture:true});
 rig.addEventListener('keydown',stopCamera);
 $('#views [data-view=reset]').addEventListener('click',()=>{
- if(section==='principle'){auto=!motion.matches;restartCycle(true)}
+ if(section==='principle'){auto=false;restartCycle(true)}
  heldPin=false;currentPin=sequence[index<4?index:0][0];lastLayout='';cycleSoon(3680)
 });
 function update(){
@@ -492,25 +531,26 @@ function update(){
  nav.forEach(a=>has(a,'aria-current',a.hash==='#'+(aux?'link':section)));
  underline();controls();cycleLabel();
 }
-function follow(i,{push=false,instant=false,aux=false,restart=false}={}){
+function follow(i,{push=false,instant=false,aux=false,restart=false,lift=false}={}){
  clearTimeout(queuedTurn);queuedTurn=0;
  if(i<0||i>=ids.length||window.opening.active)return;
  const old=index,prevMode=fleet.inSimulation,prev=toPage(old),n=toPage(i);
  const path=aux?'#dispatch':'#'+ids[i];
  if(push&&location.hash!==path)history.pushState(null,'',path);
  const change=i===6&&prevMode!==aux;
- if(!restart&&prev===n&&prevMode===aux&&i===index){update();return}
+ const stageNumber=i===3?4:lift?3:i;
+ if(!restart&&prev===n&&prevMode===aux&&i===index&&(i!==2||step===stageNumber)){update();return}
  halt();menu(false);clearTimeout(T);
  index=i;section=i>0&&i<4?'principle':ids[i];
- if(i===6)fleet.switchTo(aux,restart&&i===old);
+ if(i===6)fleet.switchTo(aux,restart);
  if(prev!==n)planes[n].scrollTop=0;
  if(i<4){
   startStudio();
   if(i>0){
-   auto=!motion.matches;chapter.dataset.view=String(i);
-   showStep(i,false);chapter.style.setProperty('--progress',0)
+   auto=false;chapter.dataset.view=String(i);
+   showStep(stageNumber,false);chapter.style.setProperty('--progress',0)
   }
-  activeMode(i,instant||prev!==0,restart||prev!==0)
+  activeMode(i,instant||prev!==0,restart||prev!==0||i===2)
  }
  studio?.drive(i>=1&&i<=3&&!document.hidden);
  fleet.visible(i===6);recovery.visible(i===5);bridge.visible(i===7);
@@ -533,10 +573,10 @@ function next(dir,wrap=false){
  navigate(order[n])
 }
 advance.onclick=()=>{
+ clearTimeout(queuedTurn);queuedTurn=0;
  const part=nextPart();
  if(!part)return next(1,true);
  part.click();
- if(part.dataset.step)stopCamera();
  controls()
 };
 // One gesture includes deceleration and brief direction changes. Check the
@@ -614,9 +654,9 @@ document.addEventListener('visibilitychange',()=>{
 });
 function syncHash(){
  if(window.opening.active)return;
- const k=location.hash.slice(1),i=k==='dispatch'?6:ids.indexOf(k);
+ const k=location.hash.slice(1),lift=k==='principle-lift',i=k==='dispatch'?6:lift?2:ids.indexOf(k);
  if($('dialog[open]'))clearDialogs();
- follow(i<0?0:i,{instant:index<0,aux:k==='dispatch'})
+ follow(i<0?0:i,{instant:index<0,aux:k==='dispatch',lift})
 }
 window.addEventListener('load',()=>{if(!window.opening.active){update();underline()}});
 window.addEventListener('hashchange',syncHash);
@@ -625,7 +665,7 @@ all('#page a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
  const k=a.hash==='#dispatch'?6:ids.indexOf(a.hash.slice(1));if(k<0)return;
  e.preventDefault();clearDialogs();menu(false);
- if(k===4)processCue=a.classList.contains('rc-back')?4:a.classList.contains('processLink')?(index===3?3:2):0;
+ if(k===4)processCue=a.classList.contains('rc-back')?4:a.classList.contains('processLink')?step-1:0;
  navigate(k,a.hash==='#dispatch')
 }));
 let liveViews;
@@ -654,7 +694,7 @@ async function beginStudio(){
   fallback=false;
   $('.studio').classList.remove('no3d');
   if(staticOverhead){$('#views [data-view="'+staticOverhead+'"]').click()}
-  else studio.focus(painted||0,true);studio.drive((index>=1&&index<=3)&&!document.hidden);update()
+  else aimStage(painted||0,true);studio.drive((index>=1&&index<=3)&&!document.hidden);update()
  }catch(err){flat();if(!staticOverhead)photo(painted||0);console.warn('Static views active',err.message)}
 }
 function startStudio(){

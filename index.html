@@ -18,7 +18,7 @@ if(!location.hash || location.hash==='#opening'){
 <script defer src="cover.js"></script>
 <script defer src="assets/field.js"></script>
 <script defer src="craft.js"></script>
-<script defer src="fleet.js?v=uhd1"></script>
+<script defer src="fleet.js?v=steps27"></script>
 <link rel="stylesheet" href="mission.css">
 <link rel="stylesheet" href="recovery.css">
 <link rel="stylesheet" href="studio.css">
@@ -26,12 +26,12 @@ if(!location.hash || location.hash==='#opening'){
 <script defer src="recovery.js?v=uhd1"></script>
 <link rel="stylesheet" href="finale.css?v=team1">
 <script defer src="assets/flight-path.js"></script>
-<script defer src="formation.js?v=uhd1"></script>
-<link rel="stylesheet" href="motion09.css">
+<script defer src="formation.js?v=steps27"></script>
+<link rel="stylesheet" href="motion09.css?v=steps27">
 <script defer src="assets/chart09.js"></script>
 <script defer src="geometry09.js"></script>
 <script defer src="dispatch09.js?v=uhd1"></script>
-<script defer src="site.js?v=uhd1"></script>
+<script defer src="site.js?v=steps27"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="sheet" xmlns="http://www.w3.org/2000/svg">
@@ -129,7 +129,7 @@ if(!location.hash || location.hash==='#opening'){
 <div class="caption">
 <p class="eyebrow"><span data-en="Oil recovery">浮油回收</span><span id="chapter"></span></p>
 <div id="partText" aria-live="polite"><h2 id="partName"></h2><p id="partInfo" class="lead"></p></div>
-<div class="sequence" role="group" aria-label="回收步骤" data-label="Recovery stages"><button data-step="1" data-en="Guide">导流</button><i></i><button data-step="2" data-en="Lift">吸油</button><i></i><button data-step="3" data-en="Store">挤压暂存</button><button id="cycle" aria-pressed="true" aria-label="暂停自动讲解" type="button"><svg><use href="#pauseMark"/></svg></button></div>
+<div class="sequence" role="group" aria-label="回收步骤" data-label="Recovery stages"><button data-step="1" data-en="Guide">导流</button><i></i><button data-step="2" data-en="Absorb">吸油</button><i></i><button data-step="3" data-en="Lift">送油</button><i></i><button data-step="4" data-en="Press &amp; store">挤压暂存</button><button id="cycle" aria-pressed="false" aria-label="自动讲解" type="button"><svg><use href="#play"/></svg></button></div>
 <button class="text-link" data-dialog="plan"><span data-en="See plan drawing">查看导流臂图纸</span><svg><use href="#forward"/></svg></button>
 <a class="text-link processLink" href="#process" hidden><svg><use href="#play"/></svg><span data-en="Watch the rollers up close">看压辊如何取油</span></a>
 
@@ -271,7 +271,7 @@ if(!location.hash || location.hash==='#opening'){
  <div class="teamArt"><img loading="lazy" src="assets/angle-6.webp" alt="OleoGuard M1 结构分解" data-alt="M1 exploded assembly"></div>
 </section>
 </main>
-<button id="advance" type="button" hidden><span class="goVerb">下一节</span><strong></strong><svg viewBox="0 0 24 24"><use href="#down"/></svg></button>
+<button id="advance" type="button" hidden><span class="goVerb">下一步</span><strong></strong><svg viewBox="0 0 24 24"><use href="#down"/></svg></button>
 <dialog class="paper" id="plan" aria-labelledby="plan-name">
 <div class="dialogbar"><h3 id="plan-name" data-en="Guide arms · Plan view">导流机构 · 俯视图</h3><button class="close" aria-label="关闭" data-label="Close"><svg><use href="#close"/></svg></button></div>
 <a id="sourceDrawing" href="assets/intake-plan-zh.svg" target="_blank" rel="noopener"><img loading="lazy" src="assets/intake-plan-zh.svg" alt="双导流臂尺寸比与吸油带布置" data-alt="Plan drawing with the spacing ratio and belt layout"></a>

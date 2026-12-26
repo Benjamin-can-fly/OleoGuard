@@ -25,7 +25,9 @@ html:not(.cinematic) #page{position:fixed;inset:0;overflow:hidden;background:#ff
 #page .studio #views .controls [data-view=reset]:hover svg{rotate:-56deg}
 #page .studio.no3d #views{display:none}
 #page #tests{--section:"04"}#page #link{--section:"05"}#page #fleet{--section:"06"}#page[data-chapter=dispatch] #fleet{--section:"05"}
-#page #principle .sequence{display:flex;align-items:center;gap:clamp(14px,1.93vw,44px)}
+#page #principle .sequence{display:flex;align-items:center;gap:clamp(8px,1.32vw,30px)}
+#page #principle .sequence button{flex-shrink:0}
+#page #principle #chapter,#page #process #macroPart{display:inline;font-variant-numeric:tabular-nums}
 #page #principle .sequence [data-step][aria-pressed=true]:after{background:linear-gradient(to right,var(--key) calc(100% * var(--progress,1)),#bfcfd6 calc(100% * var(--progress,1)));height:2px;transition:none}
 #page #principle .sequence:has(#cycle[aria-pressed=false]) [data-step][aria-pressed=true]:after{background:var(--key)}
 #page #principle .sequence #cycle{width:34px;height:34px;min-height:0;padding:0;display:grid;place-items:center;border:1px solid #bed0d7;border-radius:50%;color:#234759;flex-shrink:0}
@@ -81,7 +83,7 @@ html:not(.cinematic) #page{position:fixed;inset:0;overflow:hidden;background:#ff
 }
 @media(min-width:761px) and (max-width:960px){
  #page #advance .goVerb,#page .lab .studio:not(.no3d) #views .study,#page #fleet .wideDock .chooseHelp,#page #fleet .wideDock .film-open{display:none}
- #page #principle .sequence{gap:1.55vw}
+ #page #principle .sequence{gap:1vw}
  #page #principle .sequence button{font-size:12px}
  #page .intro-actions .openAgain{font-size:12px}
  #page .lab .intro .intro-actions{gap:15px}

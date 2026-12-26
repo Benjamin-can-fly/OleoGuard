@@ -143,7 +143,8 @@ function createFleet(){
  split.addEventListener('input',()=>{comparePosition();paint()});
  const scenes=['early','mid','late'].map((_,i)=>fleetMission(i)),cues=[0,3.35,5.76,8.45];
  let norm=1,model=scenes[norm],en=false,show=false,held=false,running=!reduced.matches;
- let t=reduced.matches?5:0,last=0,token=0,compareMode=false,selected=-1,phase=-1,reading='',cycle=0;
+ let t=reduced.matches?1:0,last=0,token=0,compareMode=false,selected=-1,phase=-1,reading='',cycle=0;
+ let singleStep=true;
  const lang=(a,b)=>en?b:a,num=i=>String(i+1).padStart(2,'0'),clamp=x=>Math.max(0,Math.min(1,x));
  let branch=null,noteTimer=0,pinned=false;
  const manual=()=>branch!==null;
@@ -474,6 +475,9 @@ function createFleet(){
   if(last&&now-last<1000/38)return;
   const dt=last?Math.min(.15,(now-last)/1000):0;last=now;
   t=Math.min(model.duration,t+dt);
+  if(singleStep&&!manual()&&phase>=0&&t>=cues[phase+1]){
+   t=cues[phase+1]-.01;running=false;playback();return
+  }
   if(t>=model.duration){
    if((manual()&&!model.auto)||pinned){running=false;playback();return}
    cycle+=dt;
@@ -487,7 +491,7 @@ function createFleet(){
  function reset(){cycle=0;selected=-1;compareMode=false}
  function choose(i,lock=false){
   pinned=lock;branch=null;
-  reset();norm=i;model=scenes[norm];t=reduced.matches?5:0;
+  reset();norm=i;model=scenes[norm];t=reduced.matches?1:0;singleStep=true;
   scrub.max=model.duration*1000;running=!reduced.matches;
   if(live()){plate(model.key);plate('clean');seekFilm()}
   update(true);playback()
@@ -496,9 +500,10 @@ function createFleet(){
   reset();t=s;seekFilm();update(true);playback()
  }
  all('[data-case]').forEach((b,i)=>b.onclick=()=>choose(i,true));
- all('[data-cue]').forEach((b,i)=>b.onclick=()=>{leaveBranch();running=!reduced.matches;seek(cues[i]+[1,.7,1.26,5.6][i])});
+ all('[data-cue]').forEach((b,i)=>b.onclick=()=>{leaveBranch();singleStep=true;running=!reduced.matches;seek(cues[i]+(reduced.matches?[1,.7,1.26,5.6][i]:0))});
  toggle.onclick=()=>{
   const shouldPlay=selected>=0||compareMode||!running;running=shouldPlay;reset();
+  if(running)singleStep=false;
   if(t>=model.duration&&running){t=0;seekFilm()}
   playback()
  };
@@ -525,6 +530,7 @@ function createFleet(){
  document.addEventListener('visibilitychange',playback);window.addEventListener('resize',paint);
  scrub.max=model.duration*1000;update(true);
  return {
+  get part(){return manual()?3:phase},
   visible(on){if(show===on)return;show=on;if(!on)held=false;playback()},
   language(on){en=on;update(true);paint()},
   suspend(){held=true;playback()},resume(){held=false;playback()}

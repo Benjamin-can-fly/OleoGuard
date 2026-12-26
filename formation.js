@@ -14,6 +14,8 @@ function createFormation(sim){
  let live=false,held=false,en=false,dispatch=location.hash==='#dispatch',play=!reduced.matches;
  let drag=false,selected=-1,hover=-1,clean=false,chapter=-1,view='',fallback=false,player=0,coordTime=0,ready=false;
  let railWidth=1,railHeight=1,tagY=0,mediaTicket=0,openOnce=false,idleTimer=0;
+ const stops=clipStops(film,[0,6.05,11.33],()=>{play=false});
+ stops.select(0);
  const tr=(zh,eng)=>en?eng:zh;
  // Short message pulses between projected decks. The lines are a communication
  // legend, never oil, cleared area or path-planning guides.
@@ -171,7 +173,8 @@ function createFormation(sim){
    const on=!film.paused&&!film.ended,ended=film.ended||coordTime>end-.027;
    const key=ended?'#spin':on?'#pauseMark':'#play';
    const use=toggle.querySelector('use');if(use.getAttribute('href')!==key)use.setAttribute('href',key);
-   toggle.setAttribute('aria-label',ended?tr('重播协作短片','Replay fleet film'):on?tr('暂停协作短片','Pause fleet film'):tr('播放协作短片','Play fleet film'));
+   toggle.title=ended?tr('重播协作短片','Replay fleet film'):on?tr('暂停协作短片','Pause fleet film'):tr('连续播放','Play continuously');
+   toggle.setAttribute('aria-label',toggle.title);
    toggle.setAttribute('aria-pressed',String(on));
    screen.classList.toggle('hasEnded',ended)
  }
@@ -181,11 +184,13 @@ function createFormation(sim){
    seek.style.setProperty('--elapsed',(100*t/end).toFixed(3)+'%');
    const code='00:'+pad(Math.floor(t))+' / 00:19';
    if(clock.textContent!==code)clock.textContent=code;
-   textFor(t<6.05?0:t<11.33?1:2);followTime(t)
+   textFor(stops.index(t));followTime(t)
  }
  function tick(now,meta){
    player=0;
    if(!(live&&!dispatch&&!held&&!document.hidden&&!drag&&!film.paused))return;
+   stops.check();
+   if(film.paused){paint(film.currentTime);return}
    paint(meta?.mediaTime??film.currentTime);
    player=film.requestVideoFrameCallback?film.requestVideoFrameCallback(tick):requestAnimationFrame(tick)
  }
@@ -216,6 +221,7 @@ function createFormation(sim){
    run();paint(fallback?coordTime:film.currentTime);
  }
  function jump(t,advance=play){
+   stops.select(stops.at(t));
    selected=hover=-1;play=advance;
    if(fallback)film.poster='assets/formation'+(t>=11.22?'-20':t>=5.97?'-10':'')+'.jpg?v=uhd1';
    else{film.currentTime=t}
@@ -223,9 +229,11 @@ function createFormation(sim){
  }
  function switchPlay(){
    if(!live||fallback||dispatch)return;
-   if(film.ended||coordTime>end-.03){jump(0,true);return}
+   if(film.ended||coordTime>end-.03){jump(0,true);stops.release();return}
    if(selected>=0){play=true;inspect(-1);return}
-   play=film.paused;run()
+   play=film.paused;
+   if(play)stops.release();
+   run()
  }
  function pointerMoved(){
    if(!clean)return;
@@ -240,7 +248,7 @@ function createFormation(sim){
    screen.classList.toggle('onlyMovie',on);full.setAttribute('aria-pressed',String(on));
    for(const el of [q('.roster'),q('.wideDock'),group,document.querySelector('header')])el.inert=on;
    restore.hidden=!on;
-   if(on){hover=-1;selected=-1;play=true;if(coordTime>end-.03&&!fallback)jump(0);run();restore.focus({preventScroll:true})}
+   if(on){hover=-1;selected=-1;play=true;if(coordTime>end-.03&&!fallback)jump(0);stops.release();run();restore.focus({preventScroll:true})}
    else if(live&&!dispatch&&full.offsetWidth)full.focus({preventScroll:true});
    paint(coordTime)
  }
@@ -248,7 +256,7 @@ function createFormation(sim){
  toggle.onclick=switchPlay;film.onclick=()=>{if(clean)onlyMovie(false);else switchPlay()};
  full.onclick=()=>onlyMovie(true);restore.onclick=()=>onlyMovie(false);close.onclick=()=>{inspect(-1);if(open.offsetWidth)open.focus({preventScroll:true})};
  seek.addEventListener('pointerdown',e=>{if(fallback)return;drag=true;selected=hover=-1;seek.setPointerCapture?.(e.pointerId);run()});
- seek.addEventListener('input',()=>{if(fallback)return;selected=-1;film.currentTime=Number(seek.value)/1000;paint(film.currentTime)});
+ seek.addEventListener('input',()=>{if(fallback)return;selected=-1;const t=Number(seek.value)/1000;stops.select(stops.at(t));film.currentTime=t;paint(t)});
  function release(){if(!drag)return;drag=false;run()}
  for(const kind of ['pointerup','pointercancel','lostpointercapture','change','blur'])seek.addEventListener(kind,release);
  film.addEventListener('play',()=>{if(!player)tick();labels()});film.addEventListener('pause',()=>{if(live&&!dispatch&&!drag&&!fallback)paint(film.currentTime);labels()});
@@ -287,7 +295,7 @@ function createFormation(sim){
     live=on;held=false;
     if(!live){drag=false;selected=hover=-1;openOnce=false}
     else if(!dispatch&&!fallback&&ready&&(film.ended||film.currentTime>=end-.03)){
-     film.currentTime=0;coordTime=0;play=!reduced.matches
+     stops.select(0);film.currentTime=0;coordTime=0;play=!reduced.matches
     }
     showScene()
    },
@@ -304,6 +312,7 @@ function createFormation(sim){
     dispatch=next;showScene();
    },
    get inSimulation(){return dispatch},
+   get part(){return dispatch?sim.part:Math.max(0,chapter)},
    suspend(){held=true;sim.suspend();run()},
    resume(){held=false;sim.resume();run()}
  }
